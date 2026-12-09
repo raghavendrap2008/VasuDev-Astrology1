@@ -38,6 +38,9 @@
   --display-tracking-xl: -0.028em;
   --display-axes: normal;
 }
+.map-frame{padding:0;overflow:hidden;aspect-ratio:16/9;max-height:260px;width:100%}
+.map-frame iframe{display:block;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) sepia(.25) saturate(.8)}
+@media (min-width:1024px){#book .contact-list{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-5,32px)}#book .map-frame{max-height:200px}}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -328,6 +331,10 @@
           <li><span class="t-label">Email</span><a class="link" href="mailto:vdeva9699@gmail.com">vdeva9699@gmail.com</a></li>
           <li><span class="t-label">Address</span><address>Queens, New York, USA</address><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Queens+New+York">Get directions</a></li>
         </ul>
+        <div class="map-frame card">
+          <iframe title="Map of Queens, Queens" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-73.7949%2C40.7282%2C-73.7949%2C40.7282&amp;layer=mapnik&amp;marker=40.7282%2C-73.7949"></iframe>
+        </div>
       </div>
       <div class="span-5 start-8">
         <form class="form" id="booking" action="https://wa.me/19293227124" method="get" data-endpoint="" novalidate>
@@ -421,7 +428,7 @@
   // pop-in while scrolling: headings, rows, answers, photos and form fields, staggered within each group
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .form .field, .form .btn-row), .closing__cta';
+    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .form .field, .form .btn-row), .closing__cta';
     const els = [...document.querySelectorAll(sel)];
     els.forEach(el => { el.dataset.pop = ''; const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--pd', Math.min(sib, 8) * 70 + 'ms'); });
     document.documentElement.classList.add('pop-on');
