@@ -41,6 +41,13 @@
 .map-frame{padding:0;overflow:hidden;aspect-ratio:16/9;max-height:260px;width:100%}
 .map-frame iframe{display:block;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) sepia(.25) saturate(.8)}
 @media (min-width:1024px){#book .contact-list{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-5,32px)}#book .map-frame{max-height:200px}}
+.hero__3d{display:none}
+.gl .hero__3d{display:block;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent);width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.gl .hero.is-3d .hero__3d{opacity:1}
+.gl .hero img.hero__bg{display:none}
+.gl .hero{background:radial-gradient(60% 70% at 72% 50%,rgb(120 60 20 / .28),transparent 70%)}
+@media (min-width:1024px){.gl .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgb(14 9 6 / .78) 0%,rgb(14 9 6 / .35) 38%,transparent 60%)}.gl .hero .wrap{position:relative;z-index:2}}
+@media (max-width:1023px){.gl .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 35%,rgb(14 9 6 / .82) 60%)}.gl .hero .wrap{position:relative;z-index:2}}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -153,6 +160,8 @@
   .float-contact a.is-wa img { filter: brightness(0) invert(1); }
   @media (prefers-reduced-motion: reduce) { .float-contact a { transition: none; } }
 </style>
+<script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gl')}catch(e){}</script>
+<script type="module" src="assets/js/hero3d.js"></script>
 </head>
 <body>
 <!-- type: service
@@ -183,6 +192,7 @@
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
     <img class="hero__bg" src="assets/img/hero.jpg" alt="A Chola bronze of Shiva as Nataraja, the lord of dance, against a field of stars" style="--ly-pos: 70% 50%; --ly-pos-phone: 78% 50%" fetchpriority="high">
+    <canvas class="hero__bg hero__3d" aria-hidden="true"></canvas>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Vedic astrology for clients worldwide</h1>
