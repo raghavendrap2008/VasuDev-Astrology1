@@ -5,7 +5,7 @@ Create implementation-ready, token-driven UI guidance for Vasudev: Vedic astrolo
 
 ## Brand
 - Product/brand: Vasudev: Vedic astrologer in Queens, Queens
-- URL: https://claude.ai/artifact/81PPJTcG65zgfkna9B3419 (preview)
+- URL: https://psychicvasu.com/
 - Audience: families and individuals seeking Vedic astrology in Queens and by WhatsApp
 - Product surface: one-page service website with WhatsApp booking
 
