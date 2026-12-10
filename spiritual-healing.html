@@ -305,6 +305,75 @@
   @media (prefers-reduced-motion: reduce) { .shiva__wheel { animation: none; } }
   .why .rows__name { color: #f0c46a; }
   @media (prefers-reduced-motion: reduce) { .float-contact a { transition: none; } }
+  /* ---------- logo ---------- */
+  .logo { gap: 10px; color: var(--ink); }
+  .nav__logo .logo__mark, .logo__mark { width: 40px; height: 40px; flex: none; }
+  .logo__words { display: grid; line-height: 1; text-align: left; }
+  .logo__top { font: 600 10px/1 var(--font-text); letter-spacing: .42em; text-transform: uppercase; color: #e8b64a; margin-bottom: 4px; padding-left: 2px; }
+  .logo__name { font: 600 21px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+    background: linear-gradient(180deg, #fff1c4, #f2b632 60%, #c58d24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav--split .nav__logo.logo { font-size: 21px; }
+  .logo--footer .logo__mark { width: 52px; height: 52px; }
+  .logo--footer .logo__name { font-size: 26px; }
+  @media (max-width: 639px) { .nav__logo .logo__mark { width: 36px; height: 36px; } .logo__name { font-size: 18px; } .logo__top { font-size: 9px; } }
+  /* ---------- services menu ---------- */
+  .svc-menu__title { font: 600 12px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #e8b64a; margin: 0 0 16px; }
+  .svc-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 28px; }
+  .svc-menu a { display: flex; align-items: center; min-height: 40px; padding: 4px 0; font-size: 15px; color: var(--ink); border-bottom: 1px solid rgb(217 164 65 / .12); transition: color var(--dur) var(--ease), padding var(--dur) var(--ease); }
+  .svc-menu a:hover, .svc-menu a:focus-visible { color: #f2b632; padding-left: 6px; }
+  .nav__menu { background: #12100c; border-bottom: 1px solid rgb(217 164 65 / .35); box-shadow: 0 24px 48px rgb(0 0 0 / .5); }
+  @media (max-width: 1023px) {
+    .nav.is-open .nav__links { width: min(300px, calc(100vw - 2 * var(--gut))) !important; }
+    .svc-menu__title { display: none; }
+    .svc-menu { grid-template-columns: 1fr; gap: 0; }
+    .svc-menu a { min-height: 44px; font-size: 15px; border-bottom: 0; color: var(--muted, #cbbf9f); }
+    .nav.is-open .nav__menu { padding: 0 0 8px; }
+  }
+  /* ---------- banner: slides move, the number strip stays ---------- */
+  .banner { position: relative; overflow: clip; margin-top: var(--nav); background: #0d0b08; border-bottom: 1px solid rgb(217 164 65 / .3); }
+  .banner__viewport { position: relative; overflow: hidden; }
+  .banner__track { display: flex; transition: transform 700ms cubic-bezier(.65,0,.35,1); }
+  .banner__slide { position: relative; flex: 0 0 100%; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; min-height: 340px; color: #fff;
+    background: linear-gradient(90deg, #5a0f14 0%, #200508 52%); overflow: hidden; }
+  .banner__text { position: relative; display: grid; gap: 12px; padding: 40px 0 72px max(var(--gut), calc((100vw - 1200px) / 2)); z-index: 2; }
+  .banner__kicker { font: 600 15px/1.2 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #ffd76a; }
+  .banner__title { font: 700 clamp(30px, 4.2vw, 56px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance;
+    background: linear-gradient(180deg, #fff6d8, #f2b632); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .banner__sub { font-size: 17px; color: #f3e6cc; max-width: 32ch; }
+  .banner__pic { position: relative; align-self: stretch; }
+  .banner__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 6s linear; }
+  .banner__pic::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #200508 0%, #200508 5%, rgb(32 5 8 / 0) 45%); }
+  .banner__slide.is-active .banner__pic img { transform: scale(1.05); }
+  .banner__dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 4px; z-index: 2; }
+  .banner__dot { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .banner__dot::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgb(255 255 255 / .4); transition: width var(--dur) var(--ease), background var(--dur) var(--ease); }
+  .banner__dot[aria-current="true"]::after { width: 22px; background: #f2b632; }
+  .banner__fixed { display: flex; align-items: center; justify-content: center; gap: 10px 28px; flex-wrap: wrap; padding: 12px var(--gut);
+    background: linear-gradient(90deg, #c58d24, #f7cf5c 50%, #c58d24); color: #1a0a04; text-align: center; transition: filter var(--dur) var(--ease); }
+  .banner__fixed:hover { filter: brightness(1.08); }
+  .banner__brand { font: 700 20px/1.1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+  .banner__num { display: inline-flex; align-items: center; gap: 8px; font: 700 20px/1.1 var(--font-text); letter-spacing: .02em; }
+  @media (max-width: 767px) {
+    .banner__slide { grid-template-columns: 1fr; min-height: 300px; }
+    .banner__pic { position: absolute; inset: 0; }
+    .banner__pic::before { background: linear-gradient(180deg, rgb(42 7 10 / .55) 0%, rgb(20 4 6 / .88) 70%); }
+    .banner__text { padding: 36px var(--gut) 60px; align-self: end; }
+    .banner__kicker { font-size: 13px; }
+    .banner__sub { font-size: 15px; }
+    .banner__brand, .banner__num { font-size: 17px; }
+    .banner__fixed { gap: 4px 16px; padding: 10px var(--gut); }
+  }
+  @media (prefers-reduced-motion: reduce) { .banner__track, .banner__pic img { transition: none; } }
+  #hero-h { font-size: clamp(30px, 3.6vw, 54px); max-width: 18ch; }
+  .hero__kicker { color: #f2b632; margin-bottom: 14px; }
+  /* ---------- about ---------- */
+  .about-copy { display: grid; gap: 18px; max-width: 72ch; font-size: 18px; line-height: 1.7; color: var(--muted, #d8ccb0); }
+  .about-copy p:first-child { color: var(--ink); }
+  #about .stats { padding: 40px 0 8px; margin: 0; }
+  @media (max-width: 767px) { #about .stats .stat b { font-size: clamp(18px, 5.6vw, 28px); } #about .stats .stat { min-width: 0; padding: 0 4px; } }
+  .about-cta { margin-top: 32px; }
+  @media (max-width: 767px) { .about-copy { font-size: 16px; } .about-cta .btn { width: 100%; } }
+  .footer__disclaimer { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgb(217 164 65 / .2); font-size: 13px; line-height: 1.6; color: var(--p-inv-muted, #b9ad92); max-width: 110ch; }
 </style>
 <style>
   main > section { height: auto !important; min-height: 0 !important; }
@@ -353,19 +422,20 @@
     .sp-about p { font-size: 16px; }
   }
 </style>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Spiritual healing", "serviceType": "Spiritual healing", "description": "Spiritual healing with Vasudev: mantra, prayer and energy work to lift stress, fear and heaviness and to rebalance the chakras. By WhatsApp video worldwide or in person in New York.", "url": "https://psychicvasu.com/spiritual-healing.html", "areaServed": "Worldwide", "provider": {"@type": "ProfessionalService", "name": "Vasudev, Psychic and Vedic Astrologer", "url": "https://psychicvasu.com/", "telephone": "+1-929-322-7124", "address": {"@type": "PostalAddress", "streetAddress": "Queens", "addressLocality": "Queens", "addressRegion": "NY", "postalCode": "", "addressCountry": "US"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can healing work at a distance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many traditions practise distant healing, and many clients take sessions by video."}}, {"@type": "Question", "name": "Does it replace medical treatment?", "acceptedAnswer": {"@type": "Answer", "text": "No. Please continue any medical care. Healing is a complement to it."}}, {"@type": "Question", "name": "How many sessions will I need?", "acceptedAnswer": {"@type": "Answer", "text": "It varies. Many people feel lighter after one session; some choose a few."}}, {"@type": "Question", "name": "What should I do before a session?", "acceptedAnswer": {"@type": "Answer", "text": "Find a quiet place, sit comfortably and have water nearby."}}, {"@type": "Question", "name": "Is it connected to any religion?", "acceptedAnswer": {"@type": "Answer", "text": "It draws on Indian spiritual tradition, and people of every faith are welcome."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Vasudev", "item": "https://psychicvasu.com/"}, {"@type": "ListItem", "position": 2, "name": "Spiritual healing", "item": "https://psychicvasu.com/spiritual-healing.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Spiritual healing", "serviceType": "Spiritual healing", "description": "Spiritual healing with Vasudev: mantra, prayer and energy work to lift stress, fear and heaviness and to rebalance the chakras. By WhatsApp video worldwide or in person in New York.", "url": "https://psychicvasu.com/spiritual-healing.html", "areaServed": "Worldwide", "provider": {"@type": "ProfessionalService", "name": "Psychic Vasudev", "url": "https://psychicvasu.com/", "telephone": "+1-929-322-7124", "address": {"@type": "PostalAddress", "addressLocality": "Queens", "addressRegion": "NY", "addressCountry": "US"}}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can healing work at a distance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many traditions practise distant healing, and many clients take sessions by video."}}, {"@type": "Question", "name": "Does it replace medical treatment?", "acceptedAnswer": {"@type": "Answer", "text": "No. Please continue any medical care. Healing is a complement to it."}}, {"@type": "Question", "name": "How many sessions will I need?", "acceptedAnswer": {"@type": "Answer", "text": "It varies. Many people feel lighter after one session; some choose a few."}}, {"@type": "Question", "name": "What should I do before a session?", "acceptedAnswer": {"@type": "Answer", "text": "Find a quiet place, sit comfortably and have water nearby."}}, {"@type": "Question", "name": "Is it connected to any religion?", "acceptedAnswer": {"@type": "Answer", "text": "It draws on Indian spiritual tradition, and people of every faith are welcome."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Psychic Vasudev", "item": "https://psychicvasu.com/"}, {"@type": "ListItem", "position": 2, "name": "Spiritual healing", "item": "https://psychicvasu.com/spiritual-healing.html"}]}]</script>
 </head>
 <body>
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="/#services">Services</a></div>
-      <div class="nav__item"><a class="nav__link" href="/#readings">Readings</a></div>
-      <div class="nav__item"><a class="nav__link" href="/#questions">Questions</a></div>
-      <div class="nav__item"><a class="nav__link" href="/#book">Visit</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#top">Home</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#about">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap"><p class="svc-menu__title">All 28 services</p><div class="svc-menu"><a href="/bad-dreams.html">Bad dreams and nightmares</a><a href="/bad-luck-removal.html">Bad luck removal</a><a href="/black-magic-removal.html">Black magic and witchcraft removal</a><a href="/blockages-removal.html">Blockages removal</a><a href="/breakup-relationship-problems.html">Breakup and relationship problems</a><a href="/business-problems.html">Business problems</a><a href="/career-problems.html">Career problems</a><a href="/divorce-separation.html">Divorce and separation issues</a><a href="/addiction-problems.html">Drinking and addiction problems</a><a href="/evil-eye-removal.html">Evil eye and negative energy</a><a href="/evil-spirit-removal.html">Evil spirit removal</a><a href="/face-reading.html">Face reading</a><a href="/family-problems.html">Family problems</a><a href="/generational-curse.html">Generational curse removal</a><a href="/get-your-ex-love-back.html">Get your ex love back</a><a href="/horoscope-reading.html">Horoscope reading</a><a href="/husband-wife-problems.html">Husband and wife problems</a><a href="/kundli-matching.html">Kundli matching</a><a href="/love-problem-solution.html">Love problem solution</a><a href="/marriage-timing.html">Marriage timing</a><a href="/palm-reading.html">Palm reading</a><a href="/property-problems.html">Property and land disputes</a><a href="/psychic-reading.html">Psychic reading</a><a href="/puja-prayers.html">Puja and Indian god prayers</a><a href="/spiritual-healing.html">Spiritual healing</a><a href="/tarot-reading.html">Tarot reading</a><a href="/vastu.html">Vastu for home and office</a><a href="/work-problems.html">Workplace problems</a></div></div></div></div>
+      <div class="nav__item"><a class="nav__link" href="/#book">Contact</a></div>
     </nav>
-    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">V</span>Vasudev</a>
+    <a class="nav__logo logo" href="/" aria-label="Psychic Vasudev, home"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#f2b632"/><stop offset="1" stop-color="#b9831f"/></linearGradient></defs><g fill="none" stroke="url(#lg-gold)" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" stroke-width="1.6"/><circle cx="32" cy="32" r="25.5" stroke-width=".8" opacity=".7"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(0 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(30 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(60 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(90 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(120 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(150 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(180 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(210 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(240 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(270 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(300 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(330 32 32)"/><path d="M13.5 35c5-7.6 11.2-11.4 18.5-11.4S45.5 27.4 50.5 35c-5 7.6-11.2 11.4-18.5 11.4S18.5 42.6 13.5 35z" stroke-width="1.8"/><path d="M24.5 14.5a8.6 8.6 0 1 0 15 0 7 7 0 0 1-15 0z" fill="url(#lg-gold)" stroke="none"/></g><circle cx="32" cy="35" r="6.6" fill="url(#lg-gold)"/><path d="M32 30.2l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3z" fill="#0a0908"/></svg><span class="logo__words"><span class="logo__top">Psychic</span><span class="logo__name">Vasudev</span></span></a>
     <div class="nav__actions">
       <a class="btn btn--primary" href="/#book">Book a reading</a>
     </div>
@@ -379,12 +449,12 @@
   <section class="section sp-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div>
-        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / Spiritual healing</p>
+        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#about">Services</a> / Spiritual healing</p>
         <p class="eyebrow">Psychic and Vedic astrology with Vasudev</p>
         <h1 id="hero-h">Spiritual healing</h1>
         <p class="hero__lead">When stress, fear or heaviness will not lift, spiritual healing helps restore balance. Vasudev works with mantra, prayer and energy to clear what weighs on you and bring back calm.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">Book on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">Book on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a>
         </div>
       </div>
@@ -428,7 +498,7 @@
           <li class="sp-card"><h3>Daily practices</h3><p>Short breathing, mantra and lamp practices for home.</p></li>
           <li class="sp-card"><h3>Follow-up sessions</h3><p>Further healing when you need it.</p></li>
       </ul>
-      <div class="btn-row sp-cta"><a class="btn btn--primary" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">Ask Vasudev on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <div class="btn-row sp-cta"><a class="btn btn--primary" href="https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">Ask Vasudev on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div>
   </section>
 
@@ -479,32 +549,33 @@
         <h2 id="close-h">Talk to Vasudev about spiritual healing</h2>
         <p>Readings by WhatsApp video and phone in every country, or in person in New York.</p>
       </div>
-      <div class="btn-row close-actions"><a class="btn btn--primary" href="tel:+19293227124">Call now</a><a class="btn btn--wa-solid" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">WhatsApp now</a><a class="btn btn--secondary" href="/#book">Book a reading</a></div>
+      <div class="btn-row close-actions"><a class="btn btn--primary" href="tel:+19293227124">Call now</a><a class="btn btn--wa-solid" href="https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">WhatsApp now</a><a class="btn btn--secondary" href="/#book">Book a reading</a></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="/">Vasudev</a>
-          <p class="footer__lede">Psychic readings, love problem solutions and Vedic astrology for clients worldwide, from New York.</p>
+          <a class="nav__logo logo logo--footer" href="/" aria-label="Psychic Vasudev, home"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".55" stop-color="#f2b632"/><stop offset="1" stop-color="#b9831f"/></linearGradient></defs><g fill="none" stroke="url(#lg-gold2)" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="30" stroke-width="1.6"/><circle cx="32" cy="32" r="25.5" stroke-width=".8" opacity=".7"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(0 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(30 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(60 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(90 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(120 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(150 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(180 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(210 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(240 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(270 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(300 32 32)"/><path d="M32 2.8v3.4" stroke-width="1.2" transform="rotate(330 32 32)"/><path d="M13.5 35c5-7.6 11.2-11.4 18.5-11.4S45.5 27.4 50.5 35c-5 7.6-11.2 11.4-18.5 11.4S18.5 42.6 13.5 35z" stroke-width="1.8"/><path d="M24.5 14.5a8.6 8.6 0 1 0 15 0 7 7 0 0 1-15 0z" fill="url(#lg-gold2)" stroke="none"/></g><circle cx="32" cy="35" r="6.6" fill="url(#lg-gold2)"/><path d="M32 30.2l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3z" fill="#0a0908"/></svg><span class="logo__words"><span class="logo__top">Psychic</span><span class="logo__name">Vasudev</span></span></a>
+          <p class="footer__lede">Psychic readings, love problem solutions and spiritual healing for clients across the USA and worldwide, from Queens, New York.</p>
         </div>
-        <div class="span-3 start-6 footer__col"><h3>Services</h3><ul><li><a href="/love-problem-solution.html">Love problem solution</a></li><li><a href="/get-your-ex-love-back.html">Get your ex love back</a></li><li><a href="/breakup-relationship-problems.html">Breakup and relationship problems</a></li><li><a href="/marriage-timing.html">Marriage timing</a></li><li><a href="/divorce-separation.html">Divorce and separation issues</a></li><li><a href="/family-problems.html">Family problems</a></li><li><a href="/kundli-matching.html">Kundli matching</a></li><li><a href="/vastu.html">Vastu for home and office</a></li><li><a href="/psychic-reading.html">Psychic reading</a></li><li><a href="/palm-reading.html">Palm reading</a></li><li><a href="/horoscope-reading.html">Horoscope reading</a></li><li><a href="/spiritual-healing.html">Spiritual healing</a></li><li><a href="/bad-luck-removal.html">Bad luck removal</a></li><li><a href="/evil-eye-removal.html">Evil eye and negative energy</a></li><li><a href="/black-magic-removal.html">Black magic and witchcraft removal</a></li><li><a href="/addiction-problems.html">Drinking and addiction problems</a></li><li><a href="#life">Career, family and protection</a></li><li><a href="/#readings">How a reading works</a></li><li><a href="/#questions">Questions</a></li></ul></div>
-        <div class="span-4 start-9 footer__col"><h3>Contact</h3><ul><li><a href="tel:+19293227124">+1 929-322-7124</a></li><li><a href="mailto:vdeva9699@gmail.com">vdeva9699@gmail.com</a></li><li>Queens, New York</li></ul></div>
+        <div class="span-3 start-6 footer__col"><h3>Popular services</h3><ul><li><a href="/love-problem-solution.html">Love problem solution</a></li><li><a href="/get-your-ex-love-back.html">Get your ex love back</a></li><li><a href="/husband-wife-problems.html">Husband and wife problems</a></li><li><a href="/black-magic-removal.html">Black magic and witchcraft removal</a></li><li><a href="/evil-eye-removal.html">Evil eye and negative energy</a></li><li><a href="/bad-luck-removal.html">Bad luck removal</a></li><li><a href="/psychic-reading.html">Psychic reading</a></li><li><a href="/spiritual-healing.html">Spiritual healing</a></li></ul></div>
+        <div class="span-4 start-9 footer__col"><h3>Contact</h3><ul><li><a href="tel:+19293227124">+1 929-322-7124</a></li><li><a href="mailto:vdeva9699@gmail.com">vdeva9699@gmail.com</a></li><li>Queens, New York, USA</li></ul></div>
       </div>
+      <p class="footer__disclaimer"><strong>Disclaimer:</strong> The services of Psychic Vasudev are for spiritual guidance and personal insight only. Results vary and no outcome is guaranteed. They are not a substitute for medical, legal, financial or psychological advice. Clients are responsible for their own decisions.</p>
       <div class="footer__legal">
         <span>&copy; 2026 Vasudev</span>
-        <a href="credits.html">Photographs via Wikimedia Commons</a>
+        <a href="credits.html">Credits</a>
       </div>
     </div>
   </div>
 </footer>
 
 <div class="float-contact" aria-label="Contact Vasudev">
-  <a class="is-wa" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20would%20like%20to%20book%20a%20reading." aria-label="Message Vasudev on WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="28" height="28"></a>
+  <a class="is-wa" href="https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading." aria-label="Message Vasudev on WhatsApp"><img src="assets/icons/whatsapp.svg" alt="" width="28" height="28"></a>
   <a href="tel:+19293227124" aria-label="Call Vasudev"><svg viewBox="0 0 24 24" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Queens+New+York" aria-label="Open the address in Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="#e0ad55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Queens+New+York" aria-label="See Queens, New York on Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="#e0ad55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
 </div>
 <nav class="actionbar" aria-label="Quick contact">
-  <a class="btn btn--wa" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20would%20like%20to%20book%20a%20reading."><img src="assets/icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp</a>
+  <a class="btn btn--wa" href="https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading."><img src="assets/icons/whatsapp.svg" alt="" width="20" height="20">WhatsApp</a>
   <a class="btn btn--call" href="tel:+19293227124"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Call</a>
   <a class="btn btn--map" href="https://www.google.com/maps/search/?api=1&amp;query=Queens+New+York"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Map</a>
 </nav>

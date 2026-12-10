@@ -15,9 +15,7 @@ footer = between('<footer class="footer', '</footer>')
 floats = between('<div class="float-contact"', '</div>') + '\n' + between('<nav class="actionbar"', '</nav>')
 scripts = '\n'.join(l for l in src.split('\n') if l.startswith('<script type="module" src="assets/') and 'hero3d' not in l) + '\n' + between('<script type="module">\n  // pop-in', '</script>')
 assert len(styles) == 2 and 'pop-in' in scripts
-for a, b in [('href="#services"', 'href="/#services"'), ('href="#readings"', 'href="/#readings"'), ('href="#questions"', 'href="/#questions"'),
-             ('href="#book"', 'href="/#book"'), ('class="nav__logo" href="#top"', 'class="nav__logo" href="/"')]:
-    header = header.replace(a, b); footer = footer.replace(a, b)
+header = re.sub(r'href="#', 'href="/#', header).replace('logo" href="/#top"', 'logo" href="/"'); footer = re.sub(r'href="#', 'href="/#', footer).replace('logo logo--footer" href="/#top"', 'logo logo--footer" href="/"')
 header = header.replace('class="skip-link" href="/#top"', 'class="skip-link" href="#top"')
 WA = 'https://wa.me/19293227124?text='
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
@@ -26,17 +24,17 @@ from services_content import S as PAGES
 
 def page(p):
     e = html.escape
-    msg = f'Namaste Vasudev ji, I need help with: {p["service"].lower()}.'
+    msg = f'Hello Vasudev, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
     related = [q for q in PAGES if q is not p and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
     rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
     ld = [{"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
            "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":"Worldwide",
-           "provider":{"@type":"ProfessionalService","name":"Vasudev, Psychic and Vedic Astrologer","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
-                       "address":{"@type":"PostalAddress","streetAddress":"Queens","addressLocality":"Queens","addressRegion":"NY","postalCode":"","addressCountry":"US"}}},
+           "provider":{"@type":"ProfessionalService","name":"Psychic Vasudev","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
+                       "address":{"@type":"PostalAddress","addressLocality":"Queens","addressRegion":"NY","addressCountry":"US"}}},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q+'?',"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-            {"@type":"ListItem","position":1,"name":"Vasudev","item":"https://psychicvasu.com/"},
+            {"@type":"ListItem","position":1,"name":"Psychic Vasudev","item":"https://psychicvasu.com/"},
             {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
     about = '\n'.join(f'        <p>{e(x)}</p>' for x in p['about'])
     signs = '\n'.join(f'          <li>{e(x)}</li>' for x in p['signs'])
@@ -44,7 +42,7 @@ def page(p):
     steps = '\n'.join(f'          <li><span class="sp-step">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(p['steps']))
     faq = '\n'.join(f'          <details class="sp-faq"><summary>{e(a)}?</summary><p>{e(b)}</p></details>' for a, b in p['faq'])
     foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">Talk to Vasudev about {e(p["service"].lower())}</h2>')
-    foot = foot.replace('https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
+    foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     return f"""{head_top}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -120,7 +118,7 @@ def page(p):
   <section class="section sp-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div>
-        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / {e(p['service'])}</p>
+        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#about">Services</a> / {e(p['service'])}</p>
         <p class="eyebrow">Psychic and Vedic astrology with Vasudev</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
