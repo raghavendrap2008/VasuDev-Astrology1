@@ -290,9 +290,6 @@
   .sp-art { margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 24px 60px rgb(0 0 0 / .55), 0 0 50px rgb(217 164 65 / .12); }
   .sp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .sp-about { max-width: 820px; }
-  .sp-about-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px; align-items: start; }
-  .sp-about-art { aspect-ratio: 3 / 4; }
-  @media (max-width: 1023px) { .sp-about-row { grid-template-columns: 1fr; gap: 28px; } .sp-about-art { max-width: 460px; width: 100%; margin-inline: auto; } }
   .sp-about p { font-size: 17px; line-height: 1.8; color: var(--p-ink); margin: 0 0 18px; }
   .sp-signs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .sp-signs li { position: relative; padding: 18px 18px 18px 48px; border-radius: 14px; border: 1px solid rgb(217 164 65 / .22); background: rgb(30 26 18 / .55); font-size: 15.5px; line-height: 1.5; }
@@ -370,13 +367,10 @@
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">About this service</p><h2 id="about-h">How Vasudev approaches vastu for home and office</h2></div>
-      <div class="sp-about-row">
-        <div class="sp-about">
+      <div class="sp-about">
         <p>Vastu Shastra is the ancient Indian science of space. It holds that each direction has its own element and deity, and that a home or workplace arranged in harmony with them supports health, peace and prosperity.</p>
         <p>Vasudev reviews your floor plan direction by direction: the entrance, the kitchen in the southeast, the master bedroom in the southwest, the puja room in the northeast, and the places of water, storage and work. Where your birth chart is available, he also notes which directions suit you personally.</p>
         <p>Most corrections need no building work at all. Moving a bed or desk, changing a colour, placing a mirror, a plant or a lamp, or clearing a corner can make a real difference. This makes Vastu practical for rented apartments and offices too.</p>
-        </div>
-        <figure class="sp-art sp-about-art"><img src="assets/img/good-luck-candle.jpg" alt="A lit candle on a moon-phase cloth beside crystals, with good luck, growth and success written on a leaf" loading="lazy"></figure>
       </div>
     </div>
   </section>

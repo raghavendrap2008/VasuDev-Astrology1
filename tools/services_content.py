@@ -314,8 +314,8 @@ S.append(dict(slug='spiritual-healing', service='Spiritual healing', group='spir
       ('What should I do before a session','Find a quiet place, sit comfortably and have water nearby.'),
       ('Is it connected to any religion','It draws on Indian spiritual tradition, and people of every faith are welcome.')]))
 
-S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit', art='svc-bad-luck.jpg',
- art_alt='A No Luck sign on a wooden pole tangled with dry vines',
+S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit', art='good-luck-candle.jpg',
+ art_alt='A lit candle on a moon-phase cloth beside crystals, with good luck, growth and success written on a leaf',
  title='Bad Luck Removal | Psychic Vasudev, Vedic Remedies',
  desc='When everything keeps going wrong: psychic and Vedic astrologer Vasudev reads the planets behind a run of bad luck, such as Sade Sati or a hard dasha, and gives remedies to turn it.',
  h1='Bad luck removal',
