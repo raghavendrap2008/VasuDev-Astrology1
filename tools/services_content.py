@@ -421,8 +421,8 @@ S.append(dict(slug='addiction-problems', service='Drinking and addiction problem
 # --- 12 more services (added on the client's request) ---
 def _add(**k): S.append(dict(**k))
 
-_add(slug='career-problems', service='Career problems', group='life', art='svc-money.jpg',
- art_alt='A worried man at a table counting bills and receipts',
+_add(slug='career-problems', service='Career problems', group='life', art='svc-career.jpg',
+ art_alt='A man sitting on the floor with his head in his hands among rejection letters',
  title='Career Problems Astrology by Psychic Vasudev | Job, Promotion and Direction',
  desc='Career problems read from your Vedic birth chart by Vasudev: no promotion, job loss, the wrong field or a long wait for the right offer. Timing, direction and remedies, by WhatsApp video worldwide or in New York.',
  h1='Career problems',
@@ -447,8 +447,8 @@ _add(slug='career-problems', service='Career problems', group='life', art='svc-m
       ('Will remedies get me a job','No one can promise that. Remedies support you through a hard period; your effort and the right timing do the rest.'),
       ('Is everything confidential','Yes. What you share stays between you and Vasudev.')])
 
-_add(slug='business-problems', service='Business problems', group='life', art='good-luck-candle.jpg',
- art_alt='A lit candle on a moon-phase cloth beside crystals, with good luck, growth and success written on a leaf',
+_add(slug='business-problems', service='Business problems', group='life', art='svc-business.jpg',
+ art_alt='A businessman in silhouette under a falling red sales line',
  title='Business Problems Astrology by Psychic Vasudev | Growth, Partners and Timing',
  desc='Business problems read from your Vedic chart by Vasudev: falling sales, partner disputes, debts or the right time to launch or expand. Guidance and remedies by WhatsApp video worldwide or in New York.',
  h1='Business problems',
@@ -473,8 +473,8 @@ _add(slug='business-problems', service='Business problems', group='life', art='g
       ('Will this replace my accountant or lawyer','No. Astrology gives timing and perspective; money and contracts always need proper professional advice.'),
       ('Is everything confidential','Yes. Your business details are never shared.')])
 
-_add(slug='work-problems', service='Workplace problems', group='life', art='sage.jpg',
- art_alt='A sage in robes reading a glowing golden book inside a halo of light',
+_add(slug='work-problems', service='Workplace problems', group='life', art='svc-work.jpg',
+ art_alt='A stressed man at his office desk late at night',
  title='Workplace Problems Astrology by Psychic Vasudev | Boss, Colleagues and Stress',
  desc='Workplace problems read by psychic and Vedic astrologer Vasudev: a difficult boss, jealous colleagues, office politics or stress at work. Clarity and remedies by WhatsApp video worldwide or in New York.',
  h1='Workplace problems',
@@ -499,8 +499,8 @@ _add(slug='work-problems', service='Workplace problems', group='life', art='sage
       ('Can stress at work be helped spiritually','Prayer, mantra and calm guidance help many people cope, alongside any support from a doctor or counsellor.'),
       ('Is everything confidential','Yes. Nothing you share is passed on.')])
 
-_add(slug='property-problems', service='Property and land disputes', group='life', art='zodiac-wheel.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+_add(slug='property-problems', service='Property and land disputes', group='life', art='svc-property.jpg',
+ art_alt='Two hands pulling a rope over a gavel beside property documents and a house',
  title='Property and Land Disputes Astrology by Psychic Vasudev | Home, Land and Timing',
  desc='Property and land disputes read by Vedic astrologer Vasudev: family property fights, a house that will not sell, buying the right home and good dates to move. Guidance by WhatsApp video worldwide or in New York.',
  h1='Property and land disputes',
@@ -525,8 +525,8 @@ _add(slug='property-problems', service='Property and land disputes', group='life
       ('Do I still need a lawyer','Yes. Legal questions need legal advice; astrology helps with timing and peace of mind.'),
       ('Is everything confidential','Yes. Your details are never shared.')])
 
-_add(slug='husband-wife-problems', service='Husband and wife problems', group='love', art='svc-rings.jpg',
- art_alt='Two wedding rings on a table with a couple standing apart behind',
+_add(slug='husband-wife-problems', service='Husband and wife problems', group='love', art='svc-couple.jpg',
+ art_alt='A sad wife on the sofa while her husband stands turned away',
  title='Husband and Wife Problems by Psychic Vasudev | Marriage Guidance and Remedies',
  desc='Husband and wife problems read by psychic and Vedic astrologer Vasudev: constant fights, distance, in-law pressure or trust issues. Both charts read with remedies, by WhatsApp video worldwide or in New York.',
  h1='Husband and wife problems',
@@ -551,8 +551,8 @@ _add(slug='husband-wife-problems', service='Husband and wife problems', group='l
       ('Do you do vashikaran on a spouse','No. Vasudev does not try to control anyone. His remedies are for peace and understanding.'),
       ('Is everything confidential','Yes. What you share stays private.')])
 
-_add(slug='bad-dreams', service='Bad dreams and nightmares', group='spirit', art='svc-evil-eye.jpg',
- art_alt='A charcoal drawing of a lone figure surrounded by staring eyes',
+_add(slug='bad-dreams', service='Bad dreams and nightmares', group='spirit', art='svc-dreams.jpg',
+ art_alt='A man lying awake in bed while a shadowy figure stands at the window',
  title='Bad Dreams and Nightmares Help by Psychic Vasudev | Spiritual Guidance',
  desc='Help for bad dreams and nightmares from psychic and Vedic astrologer Vasudev: repeated dreams, fear at night and restless sleep, read spiritually and through the chart, with prayers and remedies.',
  h1='Bad dreams and nightmares',
@@ -577,8 +577,8 @@ _add(slug='bad-dreams', service='Bad dreams and nightmares', group='spirit', art
       ('Do I need my birth time','It helps, but the reading can be done without it.'),
       ('Is everything confidential','Yes. What you share stays private.')])
 
-_add(slug='blockages-removal', service='Blockages removal', group='spirit', art='chakras.jpg',
- art_alt='The seven chakras glowing from crown to root above a meditating figure',
+_add(slug='blockages-removal', service='Blockages removal', group='spirit', art='svc-blocks.jpg', art_pos='50% 0%',
+ art_alt='Dark stones breaking open as gold coins pour out over water',
  title='Blockages Removal by Psychic Vasudev | Energy, Chakra and Life Blockages',
  desc='Blockages removal with psychic and spiritual healer Vasudev: when life feels stuck in love, money or health, he reads your chart and energy and works to clear blocked chakras with mantra and prayer.',
  h1='Blockages removal',
@@ -603,8 +603,8 @@ _add(slug='blockages-removal', service='Blockages removal', group='spirit', art=
       ('Should I still see a doctor','Yes, for any physical or mental health concern. Healing works alongside medical care.'),
       ('Is everything confidential','Yes.')])
 
-_add(slug='generational-curse', service='Generational curse removal', group='spirit', art='shiva.jpg',
- art_alt='Lord Shiva with many arms, hands joined above his head in a beam of light',
+_add(slug='generational-curse', service='Generational curse removal', group='spirit', art='svc-generational.jpg',
+ art_alt='A dark grand hallway with the words I will break the generational curse',
  title='Generational Curse and Pitra Dosh by Psychic Vasudev | Ancestral Healing',
  desc='Generational curse and Pitra Dosh guidance from Vedic astrologer Vasudev: the same troubles repeating through a family, read in the chart, with ancestral prayers, Shraddha and remedies.',
  h1='Generational curse removal',
@@ -629,8 +629,8 @@ _add(slug='generational-curse', service='Generational curse removal', group='spi
       ('Is there an extra cost for a puja','A puja on your behalf is always discussed and agreed with you before it is done.'),
       ('Is everything confidential','Yes. Your family story stays private.')])
 
-_add(slug='evil-spirit-removal', service='Evil spirit removal', group='spirit', art='svc-black-magic.jpg',
- art_alt='A stitched cloth doll with pins in its heart, in black and white',
+_add(slug='evil-spirit-removal', service='Evil spirit removal', group='spirit', art='svc-spirit.jpg',
+ art_alt='A protective sigil in a circle of symbols on a fiery orange background',
  title='Evil Spirit Removal by Psychic Vasudev | Spiritual Protection and Cleansing',
  desc='Evil spirit removal guidance from psychic and spiritual healer Vasudev: a heavy presence in the home, sudden fear or changes in a loved one, read honestly with protective prayers and home cleansing.',
  h1='Evil spirit removal',
@@ -655,8 +655,8 @@ _add(slug='evil-spirit-removal', service='Evil spirit removal', group='spirit', 
       ('Should we see a doctor','If a person\'s behaviour or health has changed, yes, and Vasudev will say so.'),
       ('Is everything kept private','Yes.')])
 
-_add(slug='face-reading', service='Face reading', group='spirit', art='sage.jpg',
- art_alt='A sage in robes reading a glowing golden book inside a halo of light',
+_add(slug='face-reading', service='Face reading', group='spirit', art='svc-face.jpg',
+ art_alt='An old-style drawing of a meditating figure with energy lines through the body',
  title='Face Reading by Psychic Vasudev | Samudrika Shastra, Online and in New York',
  desc='Face reading with psychic Vasudev, from the Indian tradition of Samudrika Shastra: character, strengths and life path read from the features of the face, on WhatsApp video worldwide or in New York.',
  h1='Face reading',
@@ -681,8 +681,8 @@ _add(slug='face-reading', service='Face reading', group='spirit', art='sage.jpg'
       ('Can I combine it with a chart reading','Yes. Many people find the two together give a fuller picture.'),
       ('Is everything confidential','Yes.')])
 
-_add(slug='tarot-reading', service='Tarot reading', group='spirit', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+_add(slug='tarot-reading', service='Tarot reading', group='spirit', art='svc-tarot.jpg',
+ art_alt='Tarot cards spread on a sun and moon cloth beside a candle and crystals',
  title='Tarot Reading by Psychic Vasudev | Love, Career and Life Questions',
  desc='Tarot card reading with psychic Vasudev: clear answers on love, career, money and decisions, read from the cards and his psychic insight, on WhatsApp video worldwide or in person in New York.',
  h1='Tarot reading',
@@ -707,8 +707,8 @@ _add(slug='tarot-reading', service='Tarot reading', group='spirit', art='zodiac.
       ('How long is a tarot reading','Most readings take 20 to 40 minutes.'),
       ('Is everything confidential','Yes.')])
 
-_add(slug='puja-prayers', service='Puja and Indian god prayers', group='spirit', art='shiva.jpg',
- art_alt='Lord Shiva with many arms, hands joined above his head in a beam of light',
+_add(slug='puja-prayers', service='Puja and Indian god prayers', group='spirit', art='svc-puja.jpg',
+ art_alt='Palm-leaf scriptures on a temple table with oil lamps, incense and flower garlands',
  title='Puja and Hindu Prayers by Vasudev | Pujas, Mantras and Havan for Your Family',
  desc='Puja and Indian god prayers with Vasudev: pujas, mantra chanting and havan to Shiva, Durga, Hanuman, Lakshmi and the planets, done on your behalf or guided at home, worldwide and in New York.',
  h1='Puja and Indian god prayers',
