@@ -448,7 +448,7 @@ _add(slug='career-problems', service='Career problems', group='life', art='svc-c
       ('Is everything confidential','Yes. What you share stays between you and Vasudev.')])
 
 _add(slug='business-problems', service='Business problems', group='life', art='svc-business.jpg',
- art_alt='A businessman in silhouette under a falling red sales line',
+ art_alt='A businessman with his head in his hands at a desk of trading screens at night',
  title='Business Problems Astrology by Psychic Vasudev | Growth, Partners and Timing',
  desc='Business problems read from your Vedic chart by Vasudev: falling sales, partner disputes, debts or the right time to launch or expand. Guidance and remedies by WhatsApp video worldwide or in New York.',
  h1='Business problems',
@@ -500,7 +500,7 @@ _add(slug='work-problems', service='Workplace problems', group='life', art='svc-
       ('Is everything confidential','Yes. Nothing you share is passed on.')])
 
 _add(slug='property-problems', service='Property and land disputes', group='life', art='svc-property.jpg',
- art_alt='Two hands pulling a rope over a gavel beside property documents and a house',
+ art_alt='Model houses beside a gavel and a pen on property papers',
  title='Property and Land Disputes Astrology by Psychic Vasudev | Home, Land and Timing',
  desc='Property and land disputes read by Vedic astrologer Vasudev: family property fights, a house that will not sell, buying the right home and good dates to move. Guidance by WhatsApp video worldwide or in New York.',
  h1='Property and land disputes',
@@ -552,7 +552,7 @@ _add(slug='husband-wife-problems', service='Husband and wife problems', group='l
       ('Is everything confidential','Yes. What you share stays private.')])
 
 _add(slug='bad-dreams', service='Bad dreams and nightmares', group='spirit', art='svc-dreams.jpg',
- art_alt='A man lying awake in bed while a shadowy figure stands at the window',
+ art_alt='A man lying awake in bed as a dark shadowy figure reaches toward him',
  title='Bad Dreams and Nightmares Help by Psychic Vasudev | Spiritual Guidance',
  desc='Help for bad dreams and nightmares from psychic and Vedic astrologer Vasudev: repeated dreams, fear at night and restless sleep, read spiritually and through the chart, with prayers and remedies.',
  h1='Bad dreams and nightmares',
