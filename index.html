@@ -225,22 +225,24 @@
   }
   @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
   /* spiritual healing: the client's chakra art, tall on the right */
-  /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
-  #services, #questions { position: relative; isolation: isolate; }
-  #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
+  /* the client's art as tall side grounds: the sage right of questions */
+  #questions { position: relative; isolation: isolate; }
   #questions::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(44%, 620px); z-index: -1; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/sage.jpg) center / cover no-repeat; }
   @media (min-width: 1024px) {
-    #services .wrap > * { margin-left: auto; max-width: 54%; }
-    #services .section-head { text-align: left; align-items: flex-start; margin-right: 0; }
-    #services .section-head > * { width: auto; max-width: 100%; white-space: normal; }
-    #services .svc-grid { grid-template-columns: repeat(2, 1fr); }
-    #services .svc-cta { justify-content: flex-start; }
     #questions .span-6 { margin-inline: 0; max-width: 54%; }
     #questions .section-head { text-align: left; align-items: flex-start; }
   }
+  .method-art { margin: 48px auto 0; width: min(100%, 520px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 0 60px rgb(217 164 65 / .18); }
+  .method-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transform: scale(1.12); }
+  @media (min-width: 1024px) {
+    #method .wrap { display: grid; grid-template-columns: minmax(0, 1fr) min(36%, 440px); column-gap: 64px; align-items: center; }
+    #method .t-label { grid-column: 1; align-self: end; margin-bottom: 16px; }
+    #method .mo-wh__text { grid-column: 1; align-self: start; }
+    #method .method-art { grid-column: 2; grid-row: 1 / span 2; margin: 0; width: 100%; }
+  }
   .side-art { display: none; }
   @media (max-width: 1023px) {
-    #services::before, #questions::before { display: none; }
+    #questions::before { display: none; }
     .side-art { display: block; margin: 0 0 24px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 20px 50px rgb(0 0 0 / .5), 0 0 40px rgb(217 164 65 / .12); }
     .side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
@@ -362,7 +364,6 @@
         <h2 id="services-h">Love and relationship problems</h2>
         <p>Eight consultations for the heart and the home, read from your chart and your energy.</p>
       </div>
-      <figure class="side-art"><img src="assets/img/zodiac.jpg" alt="A gold zodiac wheel with the twelve signs on a starry night sky" loading="lazy" style="object-position:50% 50%"></figure>
       <ul class="svc-grid">
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><h3 class="svc__name"><a href="/love-problem-solution.html">Love problem solution</a></h3><p>Arguments, distance or a partner going cold: what your charts show, and what you can do.</p><span class="svc__go">Read more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span><h3 class="svc__name"><a href="/get-your-ex-love-back.html">Get your ex love back</a></h3><p>Whether a reunion is in your stars, when to reach out, and remedies to heal the bond.</p><span class="svc__go">Read more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
@@ -441,6 +442,7 @@
     <div class="wrap">
       <p class="t-label">The method</p>
       <p class="mo-wh__text">Every reading uses the sidereal zodiac, the 27 nakshatras and the Vimshottari dasha. Your chart is set by three facts, so bring the date, the town and <strong>the exact time</strong> you were born.</p>
+      <figure class="method-art"><img src="assets/img/zodiac.jpg" alt="A gold zodiac wheel with the twelve signs on a starry night sky" loading="lazy"></figure>
     </div>
   </section>
 
