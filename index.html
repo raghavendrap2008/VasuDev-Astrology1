@@ -240,6 +240,14 @@
     #method .mo-wh__text { grid-column: 1; align-self: start; }
     #method .method-art { grid-column: 2; grid-row: 1 / span 2; margin: 0; width: 100%; }
   }
+  /* phone and tablet menu: a small gold-edged box dropping down at the right, under the menu button */
+  @media (max-width: 1023px) {
+    .nav.is-open .nav__links { position: absolute; top: calc(100% + 8px); right: var(--gut); left: auto; bottom: auto; width: min(240px, calc(100vw - 2 * var(--gut))); max-height: calc(100dvh - 140px); padding: 6px 18px; border-radius: 16px; border: 1px solid rgb(217 164 65 / .45); background: #161410; box-shadow: 0 18px 40px rgb(0 0 0 / .6); overflow-y: auto; }
+    .nav.is-open .nav__item:last-child { border-bottom: 0; }
+    .nav.is-open .nav__link { height: 50px; font-size: 17px; }
+    .nav.is-open .nav__actions { display: none; }
+    body.nav-locked { overflow: auto; }
+  }
   .side-art { display: none; }
   @media (max-width: 1023px) {
     #questions::before { display: none; }
