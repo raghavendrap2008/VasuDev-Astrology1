@@ -150,6 +150,23 @@
     html.pop-on [data-pop] { opacity: 1; transform: none; transition: none; }
   }
 
+  /* topic picker: one tap opens WhatsApp with the problem filled in */
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .topic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 148px; padding: 20px 12px; text-align: center; text-decoration: none; color: var(--p-ink); border-radius: 18px; border: 1px solid rgb(217 164 65 / .35); background: radial-gradient(120% 90% at 50% 0%, rgb(217 164 65 / .16), rgb(20 13 8 / .6) 70%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .topic:hover { transform: translateY(-2px); border-color: #e0ad55; box-shadow: 0 10px 30px rgb(217 164 65 / .22); }
+  .topic:active { transform: scale(.97); }
+  .topic__icon { font-size: 40px; line-height: 1; }
+  .topic__name { font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .flags { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; color: var(--p-muted, inherit); font-size: 15px; }
+  .flags__row { font-size: 28px; letter-spacing: 6px; }
+  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 12px; } .topic { min-height: 124px; } .topic__icon { font-size: 34px; } .topic__name { font-size: 16px; } }
+  /* gold shine on primary buttons, pulse on WhatsApp */
+  .btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+  .btn--primary::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgb(255 236 190 / .55) 50%, transparent 65%); transform: translateX(-120%); animation: btn-shine 4.5s ease-in-out infinite; }
+  @keyframes btn-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  .actionbar .btn--wa, .float-contact a.is-wa { animation: wa-pulse 2.4s ease-out infinite; }
+  @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } 70%, 100% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .btn--primary::before, .actionbar .btn--wa, .float-contact a.is-wa { animation: none; } }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
   .float-contact a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); box-shadow: 0 6px 20px rgb(0 0 0 / .45); transition: transform .18s ease, box-shadow .18s ease; }
@@ -232,6 +249,27 @@
     </div></div>
   </section>
 
+  <section class="section" id="help" aria-labelledby="help-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Start here</p>
+        <h2 id="help-h">What do you need help with?</h2>
+        <p>Tap your problem and WhatsApp opens with your message ready. Vasudev replies in person.</p>
+      </div>
+      <ul class="topics">
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20love%20problems%20or%20getting%20my%20ex%20back."><span class="topic__icon" aria-hidden="true">❤️</span><span class="topic__name">Love and ex back</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20marriage%20timing%20or%20kundli%20matching."><span class="topic__icon" aria-hidden="true">💍</span><span class="topic__name">Marriage</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20family%20problems."><span class="topic__icon" aria-hidden="true">👨‍👩‍👧</span><span class="topic__name">Family</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20career%2C%20business%20or%20money."><span class="topic__icon" aria-hidden="true">💼</span><span class="topic__name">Career and money</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20bad%20luck%20that%20will%20not%20go%20away."><span class="topic__icon" aria-hidden="true">🍀</span><span class="topic__name">Bad luck</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20evil%20eye%2C%20negative%20energy%20or%20black%20magic."><span class="topic__icon" aria-hidden="true">🧿</span><span class="topic__name">Evil eye and black magic</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20a%20psychic%2C%20palm%20or%20horoscope%20reading."><span class="topic__icon" aria-hidden="true">🔮</span><span class="topic__name">Psychic and palm reading</span></a></li>
+          <li><a class="topic" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20health%20worries%20or%20drinking%20and%20addiction."><span class="topic__icon" aria-hidden="true">🙏</span><span class="topic__name">Health and addiction</span></a></li>
+      </ul>
+      <p class="flags">Clients across the world <span class="flags__row"><span role="img" aria-label="USA">🇺🇸</span> <span role="img" aria-label="Canada">🇨🇦</span> <span role="img" aria-label="UK">🇬🇧</span> <span role="img" aria-label="India">🇮🇳</span> <span role="img" aria-label="Guyana">🇬🇾</span> <span role="img" aria-label="Trinidad">🇹🇹</span> <span role="img" aria-label="Australia">🇦🇺</span></span></p>
+    </div>
+  </section>
+
   <section class="section" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
@@ -241,14 +279,14 @@
       </div>
       <div class="grid grid--top">
         <ul class="rows services card span-4">
-          <li><span class="rows__name">Love problem solution</span><p>Arguments, distance or a partner going cold: what your charts show, and what you can do.</p></li>
-          <li><span class="rows__name">Get your ex love back</span><p>Whether a reunion is in your stars, when to reach out, and remedies to heal the bond.</p></li>
-          <li><span class="rows__name">Breakup and relationship problems</span><p>Clarity after a breakup, and guidance on trust, jealousy and family pressure.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20love%20problem%20solution.">Love problem solution</a></span><p>Arguments, distance or a partner going cold: what your charts show, and what you can do.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20get%20your%20ex%20love%20back.">Get your ex love back</a></span><p>Whether a reunion is in your stars, when to reach out, and remedies to heal the bond.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20breakup%20and%20relationship%20problems.">Breakup and relationship problems</a></span><p>Clarity after a breakup, and guidance on trust, jealousy and family pressure.</p></li>
           <li><span class="rows__name"><a href="/marriage-timing.html">Marriage timing</a></span><p>When marriage is likely, what is causing a delay, and good dates for the wedding.</p></li>
         </ul>
         <ul class="rows services card span-4">
-          <li><span class="rows__name">Divorce and separation issues</span><p>Calm guidance on whether to rebuild or part, and the timing of each step.</p></li>
-          <li><span class="rows__name">Family problems</span><p>Disputes with parents, in-laws or children, and how to bring peace back home.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20divorce%20and%20separation%20issues.">Divorce and separation issues</a></span><p>Calm guidance on whether to rebuild or part, and the timing of each step.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20family%20problems.">Family problems</a></span><p>Disputes with parents, in-laws or children, and how to bring peace back home.</p></li>
           <li><span class="rows__name"><a href="/kundli-matching.html">Kundli matching</a></span><p>Gun milan out of 36, a Manglik check and both charts read before you say yes.</p></li>
           <li><span class="rows__name"><a href="/vastu.html">Vastu for home and office</a></span><p>Room by room changes for harmony at home and growth at work, without rebuilding.</p></li>
         </ul>
@@ -269,16 +307,16 @@
         <div class="span-4 svc-side"><div class="split-photo"><img src="assets/img/remedies.jpg" alt="A rudraksha mala of 108 beads for mantra japa" loading="lazy"></div>
           <div class="btn-row svc-cta"><a class="btn btn--primary" href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20would%20like%20a%20psychic%20reading%20or%20spiritual%20healing.">Book a psychic reading<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div></div>
         <ul class="rows services card span-4">
-          <li><span class="rows__name">Psychic reading</span><p>Answers to the question on your mind: love, money, a move or a decision.</p></li>
-          <li><span class="rows__name">Palm reading</span><p>The lines of your hands for life path, health, love and career.</p></li>
-          <li><span class="rows__name">Horoscope reading</span><p>Your birth chart and running dasha: career, money, health and the year ahead.</p></li>
-          <li><span class="rows__name">Spiritual healing</span><p>Mantra, prayer and energy work to lift stress, fear and heaviness.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20psychic%20reading.">Psychic reading</a></span><p>Answers to the question on your mind: love, money, a move or a decision.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20palm%20reading.">Palm reading</a></span><p>The lines of your hands for life path, health, love and career.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20horoscope%20reading.">Horoscope reading</a></span><p>Your birth chart and running dasha: career, money, health and the year ahead.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20spiritual%20healing.">Spiritual healing</a></span><p>Mantra, prayer and energy work to lift stress, fear and heaviness.</p></li>
         </ul>
         <ul class="rows services card span-4">
-          <li><span class="rows__name">Bad luck removal</span><p>When everything keeps going wrong: the planets behind it and remedies to turn it.</p></li>
-          <li><span class="rows__name">Evil eye and negative energy</span><p>Nazar and negative energy cleared from you, your family and your home.</p></li>
-          <li><span class="rows__name">Black magic and witchcraft removal</span><p>Spiritual protection and cleansing for those who feel a curse or voodoo at work.</p></li>
-          <li><span class="rows__name">Drinking and addiction problems</span><p>Spiritual support and remedies for a loved one, alongside proper medical help.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20bad%20luck%20removal.">Bad luck removal</a></span><p>When everything keeps going wrong: the planets behind it and remedies to turn it.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20evil%20eye%20and%20negative%20energy.">Evil eye and negative energy</a></span><p>Nazar and negative energy cleared from you, your family and your home.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20black%20magic%20and%20witchcraft%20removal.">Black magic and witchcraft removal</a></span><p>Spiritual protection and cleansing for those who feel a curse or voodoo at work.</p></li>
+          <li><span class="rows__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20drinking%20and%20addiction%20problems.">Drinking and addiction problems</a></span><p>Spiritual support and remedies for a loved one, alongside proper medical help.</p></li>
         </ul>
       </div>
     </div>
@@ -469,7 +507,7 @@
   // pop-in while scrolling: headings, rows, answers, photos and form fields, staggered within each group
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .form .field, .form .btn-row), .closing__cta';
+    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .form .field, .form .btn-row), .closing__cta';
     const els = [...document.querySelectorAll(sel)];
     els.forEach(el => { el.dataset.pop = ''; const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--pd', Math.min(sib, 8) * 70 + 'ms'); });
     document.documentElement.classList.add('pop-on');

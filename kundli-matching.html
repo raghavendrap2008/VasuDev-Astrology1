@@ -146,6 +146,23 @@
     html.pop-on [data-pop] { opacity: 1; transform: none; transition: none; }
   }
 
+  /* topic picker: one tap opens WhatsApp with the problem filled in */
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .topic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 148px; padding: 20px 12px; text-align: center; text-decoration: none; color: var(--p-ink); border-radius: 18px; border: 1px solid rgb(217 164 65 / .35); background: radial-gradient(120% 90% at 50% 0%, rgb(217 164 65 / .16), rgb(20 13 8 / .6) 70%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .topic:hover { transform: translateY(-2px); border-color: #e0ad55; box-shadow: 0 10px 30px rgb(217 164 65 / .22); }
+  .topic:active { transform: scale(.97); }
+  .topic__icon { font-size: 40px; line-height: 1; }
+  .topic__name { font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .flags { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; color: var(--p-muted, inherit); font-size: 15px; }
+  .flags__row { font-size: 28px; letter-spacing: 6px; }
+  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 12px; } .topic { min-height: 124px; } .topic__icon { font-size: 34px; } .topic__name { font-size: 16px; } }
+  /* gold shine on primary buttons, pulse on WhatsApp */
+  .btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+  .btn--primary::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgb(255 236 190 / .55) 50%, transparent 65%); transform: translateX(-120%); animation: btn-shine 4.5s ease-in-out infinite; }
+  @keyframes btn-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  .actionbar .btn--wa, .float-contact a.is-wa { animation: wa-pulse 2.4s ease-out infinite; }
+  @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } 70%, 100% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .btn--primary::before, .actionbar .btn--wa, .float-contact a.is-wa { animation: none; } }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
   .float-contact a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); box-shadow: 0 6px 20px rgb(0 0 0 / .45); transition: transform .18s ease, box-shadow .18s ease; }
@@ -316,7 +333,7 @@
   // pop-in while scrolling: headings, rows, answers, photos and form fields, staggered within each group
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .form .field, .form .btn-row), .closing__cta';
+    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .form .field, .form .btn-row), .closing__cta';
     const els = [...document.querySelectorAll(sel)];
     els.forEach(el => { el.dataset.pop = ''; const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--pd', Math.min(sib, 8) * 70 + 'ms'); });
     document.documentElement.classList.add('pop-on');
