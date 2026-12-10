@@ -158,7 +158,7 @@ S.append(dict(slug='family-problems', service='Family problems', group='love', a
       ('Can you help with a child\'s behaviour','Yes. A child\'s chart often shows the period they are in and how to support them.'),
       ('Is it private','Yes. Family matters stay within the family.')]))
 
-S.append(dict(slug='kundli-matching', service='Kundli matching', group='love', art='zodiac.jpg',
+S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='love', art='zodiac.jpg',
  art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
  title='Kundli Matching for Marriage | Vedic Astrologer Vasudev',
  desc='Kundli matching by Vedic astrologer Vasudev: Ashtakoota gun milan out of 36, Manglik check, Nadi and Bhakoot dosha and both seventh houses. Online worldwide or in New York.',
@@ -707,8 +707,8 @@ _add(slug='tarot-reading', service='Tarot reading', group='spirit', art='svc-tar
       ('How long is a tarot reading','Most readings take 20 to 40 minutes.'),
       ('Is everything confidential','Yes.')])
 
-_add(slug='puja-prayers', service='Puja and Indian god prayers', group='spirit', art='svc-puja.jpg',
- art_alt='Palm-leaf scriptures on a temple table with oil lamps, incense and flower garlands',
+_add(slug='puja-prayers', service='Spiritual prayers and rituals', group='spirit', art='svc-puja.jpg',
+ art_alt='Oil lamps, incense and flowers set out for prayer',
  title='Puja and Hindu Prayers by Vasudev | Pujas, Mantras and Havan for Your Family',
  desc='Puja and Indian god prayers with Vasudev: pujas, mantra chanting and havan to Shiva, Durga, Hanuman, Lakshmi and the planets, done on your behalf or guided at home, worldwide and in New York.',
  h1='Puja and Indian god prayers',

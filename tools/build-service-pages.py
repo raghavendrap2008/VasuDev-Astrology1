@@ -21,26 +21,25 @@ WA = 'https://wa.me/19293227124?text='
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 sys.path.insert(0, f'{root}/tools')
 from services_content import S as PAGES
+from vk_content import V
+assert set(V) == {q['slug'] for q in PAGES}, set(V) ^ {q['slug'] for q in PAGES}
 
 def page(p):
+    v = V[p['slug']]
+    p = {**p, 'h1': v[0], 'lead': v[1], 'title': f'{v[0]} in USA | Psychic Vasudev, Queens NY', 'desc': v[1] + ' Call or WhatsApp +1 929-322-7124.'}
     e = html.escape
     msg = f'Hello Vasudev, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
-    related = [q for q in PAGES if q is not p and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
+    related = [q for q in PAGES if q['slug'] != p['slug'] and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
     rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
     ld = [{"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
            "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":"Worldwide",
            "provider":{"@type":"ProfessionalService","name":"Psychic Vasudev","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
                        "address":{"@type":"PostalAddress","addressLocality":"Queens","addressRegion":"NY","addressCountry":"US"}}},
-          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q+'?',"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"Psychic Vasudev","item":"https://psychicvasu.com/"},
             {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
-    about = '\n'.join(f'        <p>{e(x)}</p>' for x in p['about'])
-    signs = '\n'.join(f'          <li>{e(x)}</li>' for x in p['signs'])
-    helps = '\n'.join(f'          <li class="sp-card"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in p['helps'])
-    steps = '\n'.join(f'          <li><span class="sp-step">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(p['steps']))
-    faq = '\n'.join(f'          <details class="sp-faq"><summary>{e(a)}?</summary><p>{e(b)}</p></details>' for a, b in p['faq'])
+    pa = '\n'.join(f'        <p>{e(x)}</p>' for x in v[4]); pb = '\n'.join(f'        <p>{e(x)}</p>' for x in v[6])
     foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">Talk to Vasudev about {e(p["service"].lower())}</h2>')
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     return f"""{head_top}
@@ -75,6 +74,10 @@ def page(p):
   .sp-art img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
   .sp-about {{ max-width: 820px; }}
   .sp-about p {{ font-size: 17px; line-height: 1.8; color: var(--p-ink); margin: 0 0 18px; }}
+  .sp-kw {{ font: 600 15px/1.6 var(--font-text); color: #f2b632; letter-spacing: .02em; max-width: 900px; margin: 0 0 22px; padding: 14px 18px; border-left: 3px solid #f2b632; background: rgb(217 164 65 / .07); border-radius: 0 10px 10px 0; }}
+  .sp-vk h2 {{ max-width: 900px; margin-bottom: 20px; }}
+  .sp-vk__h2 {{ margin-top: 40px; }}
+  .sp-note {{ margin: 22px 0 0; font-size: 13px; color: var(--p-muted, #a89e88); }}
   .sp-signs {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
   .sp-signs li {{ position: relative; padding: 18px 18px 18px 48px; border-radius: 14px; border: 1px solid rgb(217 164 65 / .22); background: rgb(30 26 18 / .55); font-size: 15.5px; line-height: 1.5; }}
   .sp-signs li::before {{ content: "✦"; position: absolute; left: 18px; top: 17px; color: #f2b632; }}
@@ -119,7 +122,7 @@ def page(p):
     <div class="wrap">
       <div>
         <p class="sp-crumb"><a href="/">Home</a> / <a href="/#about">Services</a> / {e(p['service'])}</p>
-        <p class="eyebrow">Psychic Vasudev &middot; Queens, New York</p>
+        <p class="eyebrow">Queens, New York, USA</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
         <div class="btn-row">
@@ -131,49 +134,19 @@ def page(p):
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-h">
+  <section class="section sp-vk" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">About this service</p><h2 id="about-h">How Vasudev approaches {e(p['service'].lower())}</h2></div>
+      <p class="sp-kw">{e(v[2])}</p>
+      <h2 id="about-h">{e(v[3])}</h2>
       <div class="sp-about">
-{about}
+{pa}
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="signs" aria-labelledby="signs-h">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Is this for you</p><h2 id="signs-h">Signs you may need this reading</h2></div>
-      <ul class="sp-signs">
-{signs}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="helps" aria-labelledby="helps-h">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">What you get</p><h2 id="helps-h">How Vasudev helps</h2></div>
-      <ul class="sp-cards">
-{helps}
-      </ul>
-      <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Ask Vasudev on WhatsApp{ARROW}</a></div>
-    </div>
-  </section>
-
-  <section class="section" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">The process</p><h2 id="process-h">How it works</h2></div>
-      <ol class="sp-steps">
-{steps}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow">Before you book</p><h2 id="faq-h">Questions about {e(p['service'].lower())}</h2></div>
-      <div class="sp-faqs">
-{faq}
+      <h2 class="sp-vk__h2">{e(v[5])}</h2>
+      <div class="sp-about">
+{pb}
       </div>
+      <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Talk to Vasudev on WhatsApp{ARROW}</a><a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a></div>
+      <p class="sp-note">Services are for spiritual guidance and personal insight. Results vary and no outcome is guaranteed.</p>
     </div>
   </section>
 
