@@ -119,7 +119,7 @@ def page(p):
     <div class="wrap">
       <div>
         <p class="sp-crumb"><a href="/">Home</a> / <a href="/#about">Services</a> / {e(p['service'])}</p>
-        <p class="eyebrow">Psychic and Vedic astrology with Vasudev</p>
+        <p class="eyebrow">Psychic Vasudev &middot; Queens, New York</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
         <div class="btn-row">
