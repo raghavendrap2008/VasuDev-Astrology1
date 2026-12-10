@@ -197,7 +197,7 @@ def page(p):
 </body>
 </html>
 """
-assert len(PAGES) == 16 and len({p['slug'] for p in PAGES}) == 16
+assert len({p["slug"] for p in PAGES}) == len(PAGES)
 for p in PAGES:
     open(f'{root}/{p["slug"]}.html', 'w').write(page(p))
     print('wrote', p['slug'])
