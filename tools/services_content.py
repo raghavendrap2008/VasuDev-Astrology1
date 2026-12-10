@@ -2,8 +2,8 @@
 # art: one of the client's pictures in assets/img. group: 'love' or 'spirit' (for the related links).
 S = []
 
-S.append(dict(slug='love-problem-solution', service='Love problem solution', group='love', art='svc-rings.jpg',
- art_alt='Two wedding rings on a table with a couple standing apart behind',
+S.append(dict(slug='love-problem-solution', service='Love problem solution', group='love', art='svc-couple.jpg',
+ art_alt='A couple sitting apart in their living room after an argument',
  title='Love Problem Solution by Psychic Vasudev | Vedic Astrology, Worldwide',
  desc='Love problem solution with psychic and Vedic astrologer Vasudev: arguments, distance, a partner going cold or family pressure, read from both charts with remedies. WhatsApp video worldwide or in New York.',
  h1='Love problem solution',
@@ -80,8 +80,8 @@ S.append(dict(slug='breakup-relationship-problems', service='Breakup and relatio
       ('Do you help same-sex couples','Yes. Everyone is welcome, and every chart is read with the same care.'),
       ('What languages do you speak','Ask when you book, and the reading is arranged in a language you are comfortable with.')]))
 
-S.append(dict(slug='marriage-timing', service='Marriage timing', group='love', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='marriage-timing', service='Marriage timing', group='love', art='svc-rings.jpg',
+ art_alt='Two wedding rings on a table with a couple standing apart behind',
  title='Marriage Timing by Birth Chart | Vedic Astrologer Vasudev',
  desc='When will I get married? Vedic astrologer Vasudev reads your seventh house, dashas and Jupiter and Saturn transits for marriage timing, delays and wedding dates. Online worldwide.',
  h1='Marriage timing by your birth chart',
@@ -158,8 +158,8 @@ S.append(dict(slug='family-problems', service='Family problems', group='love', a
       ('Can you help with a child\'s behaviour','Yes. A child\'s chart often shows the period they are in and how to support them.'),
       ('Is it private','Yes. Family matters stay within the family.')]))
 
-S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='love', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='love', art='svc-rings.jpg',
+ art_alt='Two wedding rings on a table with a couple standing apart behind',
  title='Kundli Matching for Marriage | Vedic Astrologer Vasudev',
  desc='Kundli matching by Vedic astrologer Vasudev: Ashtakoota gun milan out of 36, Manglik check, Nadi and Bhakoot dosha and both seventh houses. Online worldwide or in New York.',
  h1='Kundli matching for marriage',
@@ -184,8 +184,8 @@ S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='l
       ('What if both are Manglik','When both charts carry Mangal dosha, by tradition it cancels, and Vasudev confirms this from the full charts.'),
       ('How soon can I get the result','Usually within a day or two of sending both sets of details.')]))
 
-S.append(dict(slug='vastu', service='Vastu for home and office', group='love', art='sage.jpg',
- art_alt='A sage in robes reading a glowing golden book inside a halo of light',
+S.append(dict(slug='vastu', service='Vastu for home and office', group='love', art='svc-property.jpg',
+ art_alt='Model houses and documents on a desk',
  title='Vastu Consultation for Home and Office | Vasudev, Online Worldwide',
  desc='Vastu Shastra consultation by Vasudev for your home, apartment or office: entrance, kitchen, bedroom and puja room directions, with corrections that need no demolition. Online worldwide.',
  h1='Vastu for your home and office',
@@ -262,8 +262,8 @@ S.append(dict(slug='palm-reading', service='Palm reading', group='spirit', art='
       ('Can I combine it with a horoscope reading','Yes, and many clients do.'),
       ('Is it suitable as a gift','Yes. Palm readings are a popular gift.')]))
 
-S.append(dict(slug='horoscope-reading', service='Horoscope reading', group='spirit', art='svc-money.jpg',
- art_alt='A worried man at a table counting bills and receipts',
+S.append(dict(slug='horoscope-reading', service='Horoscope reading', group='spirit', art='sage.jpg',
+ art_alt='A glowing figure reading a book of stars',
  title='Horoscope Reading by Vedic Astrologer Vasudev | Birth Chart, Worldwide',
  desc='A full Vedic horoscope reading by Vasudev: your birth chart, nakshatra and running dasha for career, money, health, love and the year ahead. By WhatsApp video worldwide or in New York.',
  h1='Horoscope reading',
