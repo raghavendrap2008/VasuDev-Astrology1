@@ -154,7 +154,12 @@
   .topic__icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
   .topic__icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .topic__name { font-family: var(--font-display); font-size: 20px; line-height: 1.15; color: #f0c46a; }
-  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 10px; } .topics > li:last-child { grid-column: 1 / -1; } .topic { gap: 10px; padding: 12px; min-height: 64px; } .topic__icon { width: 34px; height: 34px; } .topic__icon svg { width: 16px; height: 16px; } .topic__name { font-size: 16px; } }
+  .topics { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .topic { gap: 10px; padding: 9px 12px; min-height: 52px; border-radius: 12px; }
+  .topic__icon { width: 30px; height: 30px; }
+  .topic__icon svg { width: 15px; height: 15px; }
+  .topic__name { font-size: 15px; }
+  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 8px; } .topic { gap: 8px; padding: 8px 10px; min-height: 48px; } .topic__icon { width: 28px; height: 28px; } .topic__icon svg { width: 14px; height: 14px; } .topic__name { font-size: 14px; } }
   .flags { margin: 32px 0 0; text-align: center; color: #f0c46a; letter-spacing: .04em; font-size: 15px; }
   /* gold shine on primary buttons, pulse on WhatsApp */
   .btn--primary { position: relative; overflow: hidden; isolation: isolate; }
