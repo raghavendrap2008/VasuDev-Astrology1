@@ -147,7 +147,7 @@
   }
 
   /* topic picker: one tap opens WhatsApp with the problem filled in */
-  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .topic { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; min-height: 168px; padding: 22px 22px 20px; text-decoration: none; color: var(--p-ink); border-radius: 16px; border: 1px solid rgb(217 164 65 / .28); background: linear-gradient(160deg, rgb(217 164 65 / .10), rgb(20 13 8 / .55) 60%); transition: transform .18s ease, border-color .18s ease; }
   .topic:hover { transform: translateY(-2px); border-color: #e0ad55; }
   .topic:active { transform: scale(.98); }
@@ -156,8 +156,9 @@
   .topic__name { font-family: var(--font-display); font-size: 24px; line-height: 1.15; color: #f0c46a; margin-top: 4px; }
   .topic__sub { font-size: 14px; line-height: 1.4; color: color-mix(in oklab, var(--p-ink) 70%, transparent); }
   .topic__go { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #e0ad55; }
+  @media (min-width: 768px) { .topic { display: grid; grid-template-columns: 48px 1fr; column-gap: 18px; row-gap: 4px; align-content: start; min-height: 0; padding: 20px 22px; } .topic > * { grid-column: 2; } .topic .topic__icon { grid-column: 1; grid-row: 1 / span 3; margin: 0; } .topic__name { margin-top: 0; font-size: 22px; } .topic__go { padding-top: 6px; } }
   .flags { margin: 32px 0 0; text-align: center; color: #f0c46a; letter-spacing: .04em; font-size: 15px; }
-  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 12px; } .topic { min-height: 172px; padding: 18px 16px 16px; } .topic__name { font-size: 20px; } .topic__sub { font-size: 13px; } .topic__go { font-size: 11px; letter-spacing: .04em; } }
+  @media (max-width: 767px) { .topics { grid-template-columns: repeat(2, 1fr); gap: 12px; } .topics > li:last-child { grid-column: 1 / -1; } .topic { min-height: 172px; padding: 18px 16px 16px; } .topic__name { font-size: 20px; } .topic__sub { font-size: 13px; } .topic__go { font-size: 11px; letter-spacing: .04em; } }
   /* gold shine on primary buttons, pulse on WhatsApp */
   .btn--primary { position: relative; overflow: hidden; isolation: isolate; }
   .btn--primary::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgb(255 236 190 / .55) 50%, transparent 65%); transform: translateX(-120%); animation: btn-shine 4.5s ease-in-out infinite; }
