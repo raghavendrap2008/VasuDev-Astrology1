@@ -224,6 +224,18 @@
     .close-actions .btn { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
+  /* spiritual healing: the client's chakra art, tall on the right */
+  #remedies { position: relative; isolation: isolate; }
+  #remedies::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(46%, 640px); z-index: -1; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/chakras.jpg) right center / cover no-repeat; }
+  @media (min-width: 1024px) {
+    #remedies .section-head { text-align: left; align-items: flex-start; margin-inline: 0; max-width: 54%; }
+    #remedies .section-head > * { width: auto; max-width: 100%; white-space: normal; }
+    #remedies .svc-grid { grid-template-columns: repeat(2, 1fr); max-width: 54%; }
+    #remedies .svc-cta { justify-content: flex-start; max-width: 54%; }
+  }
+  @media (max-width: 1023px) {
+    #remedies::before { width: 70%; opacity: .45; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/chakras.jpg) center / cover no-repeat; }
+  }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
   .float-contact a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); box-shadow: 0 6px 20px rgb(0 0 0 / .45); transition: transform .18s ease, box-shadow .18s ease; }
