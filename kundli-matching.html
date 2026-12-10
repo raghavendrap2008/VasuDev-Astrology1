@@ -151,7 +151,8 @@
   .topic { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: 100%; min-height: 168px; padding: 22px 22px 20px; text-decoration: none; color: var(--p-ink); border-radius: 16px; border: 1px solid rgb(217 164 65 / .28); background: linear-gradient(160deg, rgb(217 164 65 / .10), rgb(20 13 8 / .55) 60%); transition: transform .18s ease, border-color .18s ease; }
   .topic:hover { transform: translateY(-2px); border-color: #e0ad55; }
   .topic:active { transform: scale(.98); }
-  .topic__num { font-family: var(--font-display); font-size: 15px; color: #e0ad55; letter-spacing: .12em; }
+  .topic__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); margin-bottom: 6px; }
+  .topic__icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .topic__name { font-family: var(--font-display); font-size: 24px; line-height: 1.15; color: #f0c46a; margin-top: 4px; }
   .topic__sub { font-size: 14px; line-height: 1.4; color: color-mix(in oklab, var(--p-ink) 70%, transparent); }
   .topic__go { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #e0ad55; }
