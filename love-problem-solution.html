@@ -256,6 +256,12 @@
     .nav.is-open .nav__actions { display: none; }
     body.nav-locked { overflow: auto; }
   }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 980px; margin: 0 auto; padding: 44px var(--gut) 8px; text-align: center; }
+  .stats .stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 10px; }
+  .stat + .stat { border-left: 1px solid rgb(217 164 65 / .25); }
+  .stat b { white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: 1; background: linear-gradient(180deg, #ffe08a, #d9a441); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--p-muted); }
+  @media (max-width: 767px) { .stats { padding: 32px 12px 0; } .stat { padding-inline: 6px; } .stat b { font-size: clamp(19px, 6.4vw, 28px); } .stat span { font-size: 10.5px; letter-spacing: .1em; } }
   .side-art { display: none; }
   @media (max-width: 1023px) {
     #questions::before { display: none; }

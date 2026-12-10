@@ -260,6 +260,12 @@
     .nav.is-open .nav__actions { display: none; }
     body.nav-locked { overflow: auto; }
   }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 980px; margin: 0 auto; padding: 44px var(--gut) 8px; text-align: center; }
+  .stats .stat { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 10px; }
+  .stat + .stat { border-left: 1px solid rgb(217 164 65 / .25); }
+  .stat b { white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: 1; background: linear-gradient(180deg, #ffe08a, #d9a441); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--p-muted); }
+  @media (max-width: 767px) { .stats { padding: 32px 12px 0; } .stat { padding-inline: 6px; } .stat b { font-size: clamp(19px, 6.4vw, 28px); } .stat span { font-size: 10.5px; letter-spacing: .1em; } }
   .side-art { display: none; }
   @media (max-width: 1023px) {
     #questions::before { display: none; }
@@ -352,6 +358,11 @@
 
   <div class="ticker" aria-label="Services">
     <div class="ticker__track"><div class="ticker__run"><span>Love problem solution</span><i aria-hidden="true">✦</i><span>Get your ex back</span><i aria-hidden="true">✦</i><span>Marriage problems</span><i aria-hidden="true">✦</i><span>Black magic removal</span><i aria-hidden="true">✦</i><span>Evil eye removal</span><i aria-hidden="true">✦</i><span>Psychic reading</span><i aria-hidden="true">✦</i><span>Palm reading</span><i aria-hidden="true">✦</i><span>Spiritual healing</span><i aria-hidden="true">✦</i><span>Bad luck removal</span><i aria-hidden="true">✦</i><span>WhatsApp video, worldwide</span><i aria-hidden="true">✦</i></div><div class="ticker__run" aria-hidden="true"><span>Love problem solution</span><i aria-hidden="true">✦</i><span>Get your ex back</span><i aria-hidden="true">✦</i><span>Marriage problems</span><i aria-hidden="true">✦</i><span>Black magic removal</span><i aria-hidden="true">✦</i><span>Evil eye removal</span><i aria-hidden="true">✦</i><span>Psychic reading</span><i aria-hidden="true">✦</i><span>Palm reading</span><i aria-hidden="true">✦</i><span>Spiritual healing</span><i aria-hidden="true">✦</i><span>Bad luck removal</span><i aria-hidden="true">✦</i><span>WhatsApp video, worldwide</span><i aria-hidden="true">✦</i></div></div>
+  </div>
+  <div class="stats" role="list" aria-label="Vasudev in numbers">
+    <div class="stat" role="listitem"><b>30+</b><span>Years of experience</span></div>
+    <div class="stat" role="listitem"><b>10 Lakh+</b><span>Clients worldwide</span></div>
+    <div class="stat" role="listitem"><b>10</b><span>Languages</span></div>
   </div>
 
   <section class="section" id="help" aria-labelledby="help-h">
