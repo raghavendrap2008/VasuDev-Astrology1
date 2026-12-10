@@ -169,7 +169,7 @@
   @media (prefers-reduced-motion: reduce) { .btn--primary::before, .actionbar .btn--wa, .float-contact a.is-wa { animation: none; } }
   /* ===== navy and gold theme (client's request) ===== */
   body { background: radial-gradient(120% 60% at 50% 0%, #1c1810 0%, #0a0908 55%) fixed, #0a0908; }
-  h1, h2 { text-transform: none; font-weight: 700; }
+  h1, h2 { text-transform: none; font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
   h2 { background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .eyebrow { display: inline-flex; padding: 8px 18px; border: 1px solid rgb(242 182 50 / .55); border-radius: 999px; background: rgb(242 182 50 / .06); color: #f2b632; }
   .eyebrow::after { display: none; }
@@ -233,9 +233,6 @@
     #remedies .svc-grid { grid-template-columns: repeat(2, 1fr); max-width: 54%; }
     #remedies .svc-cta { justify-content: flex-start; max-width: 54%; }
   }
-  @media (max-width: 1023px) {
-    #remedies::before { width: 70%; opacity: .45; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/chakras.jpg) center / cover no-repeat; }
-  }
   /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
   #services, #questions { position: relative; isolation: isolate; }
   #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
@@ -249,9 +246,11 @@
     #questions .span-6 { margin-inline: 0; max-width: 54%; }
     #questions .section-head { text-align: left; align-items: flex-start; }
   }
+  .side-art { display: none; }
   @media (max-width: 1023px) {
-    #services::before { width: 70%; opacity: .4; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
-    #questions::before { width: 70%; opacity: .4; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/sage.jpg) center / cover no-repeat; }
+    #services::before, #remedies::before, #questions::before { display: none; }
+    .side-art { display: block; margin: 0 0 24px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 20px 50px rgb(0 0 0 / .5), 0 0 40px rgb(217 164 65 / .12); }
+    .side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
@@ -371,6 +370,7 @@
         <h2 id="services-h">Love and relationship problems</h2>
         <p>Eight consultations for the heart and the home, read from your chart and your energy.</p>
       </div>
+      <figure class="side-art"><img src="assets/img/zodiac.jpg" alt="A gold zodiac wheel with the twelve signs on a starry night sky" loading="lazy" style="object-position:50% 50%"></figure>
       <ul class="svc-grid">
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><h3 class="svc__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20love%20problem%20solution.">Love problem solution</a></h3><p>Arguments, distance or a partner going cold: what your charts show, and what you can do.</p><span class="svc__go">Ask on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span><h3 class="svc__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20get%20your%20ex%20love%20back.">Get your ex love back</a></h3><p>Whether a reunion is in your stars, when to reach out, and remedies to heal the bond.</p><span class="svc__go">Ask on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
@@ -392,6 +392,7 @@
         <h2 id="remedies-h">Psychic readings and spiritual healing</h2>
         <p>Eight more consultations to read what is ahead, and to clear what is holding you back.</p>
       </div>
+      <figure class="side-art"><img src="assets/img/chakras.jpg" alt="The seven chakras glowing from crown to root above a meditating figure" loading="lazy" style="object-position:50% 50%"></figure>
       <ul class="svc-grid">
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><h3 class="svc__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20psychic%20reading.">Psychic reading</a></h3><p>Answers to the question on your mind: love, money, a move or a decision.</p><span class="svc__go">Ask on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><h3 class="svc__name"><a href="https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20need%20help%20with%3A%20palm%20reading.">Palm reading</a></h3><p>The lines of your hands for life path, health, love and career.</p><span class="svc__go">Ask on WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
@@ -457,6 +458,7 @@
       <div class="span-6">
         <div class="section-head"><p class="eyebrow">Before you book</p>
         <h2 id="questions-h">Questions before a reading</h2></div>
+      <figure class="side-art"><img src="assets/img/sage.jpg" alt="A sage in robes reading a glowing golden book inside a halo of light" loading="lazy" style="object-position:50% 30%"></figure>
         <div class="faq card">
           <div class="faq__item"><h3>A reading without your birth time</h3><p>Prashna answers from the moment you ask, and a known life event can correct an uncertain time.</p></div>
           <div class="faq__item"><h3>Readings from any country</h3><p>Clients abroad book on WhatsApp. Vasudev sets the time in your own time zone, and a video reading follows the same steps as a visit.</p></div>
@@ -584,7 +586,7 @@
   // pop-in while scrolling: headings, rows, answers, photos and form fields, staggered within each group
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .svc-grid > li, .step-cards > li, .form .field, .form .btn-row), .closing__cta';
+    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .svc-grid > li, .step-cards > li, .side-art, .form .field, .form .btn-row), .closing__cta';
     const els = [...document.querySelectorAll(sel)];
     els.forEach(el => { el.dataset.pop = ''; const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--pd', Math.min(sib, 8) * 70 + 'ms'); });
     document.documentElement.classList.add('pop-on');

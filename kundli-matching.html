@@ -165,7 +165,7 @@
   @media (prefers-reduced-motion: reduce) { .btn--primary::before, .actionbar .btn--wa, .float-contact a.is-wa { animation: none; } }
   /* ===== navy and gold theme (client's request) ===== */
   body { background: radial-gradient(120% 60% at 50% 0%, #1c1810 0%, #0a0908 55%) fixed, #0a0908; }
-  h1, h2 { text-transform: none; font-weight: 700; }
+  h1, h2 { text-transform: none; font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
   h2 { background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .eyebrow { display: inline-flex; padding: 8px 18px; border: 1px solid rgb(242 182 50 / .55); border-radius: 999px; background: rgb(242 182 50 / .06); color: #f2b632; }
   .eyebrow::after { display: none; }
@@ -229,9 +229,6 @@
     #remedies .svc-grid { grid-template-columns: repeat(2, 1fr); max-width: 54%; }
     #remedies .svc-cta { justify-content: flex-start; max-width: 54%; }
   }
-  @media (max-width: 1023px) {
-    #remedies::before { width: 70%; opacity: .45; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/chakras.jpg) center / cover no-repeat; }
-  }
   /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
   #services, #questions { position: relative; isolation: isolate; }
   #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
@@ -245,9 +242,11 @@
     #questions .span-6 { margin-inline: 0; max-width: 54%; }
     #questions .section-head { text-align: left; align-items: flex-start; }
   }
+  .side-art { display: none; }
   @media (max-width: 1023px) {
-    #services::before { width: 70%; opacity: .4; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
-    #questions::before { width: 70%; opacity: .4; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/sage.jpg) center / cover no-repeat; }
+    #services::before, #remedies::before, #questions::before { display: none; }
+    .side-art { display: block; margin: 0 0 24px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 20px 50px rgb(0 0 0 / .5), 0 0 40px rgb(217 164 65 / .12); }
+    .side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
@@ -422,7 +421,7 @@
   // pop-in while scrolling: headings, rows, answers, photos and form fields, staggered within each group
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .svc-grid > li, .step-cards > li, .form .field, .form .btn-row), .closing__cta';
+    const sel = 'main > section:not(.hero):not([data-moment]) :is(.section-head, .rows > li, .faq__item, .svc-cta, .split-photo, .contact-list > li, .map-frame, .shiva, .topics > li, .flags, .svc-grid > li, .step-cards > li, .side-art, .form .field, .form .btn-row), .closing__cta';
     const els = [...document.querySelectorAll(sel)];
     els.forEach(el => { el.dataset.pop = ''; const sib = [...el.parentElement.children].indexOf(el); el.style.setProperty('--pd', Math.min(sib, 8) * 70 + 'ms'); });
     document.documentElement.classList.add('pop-on');
