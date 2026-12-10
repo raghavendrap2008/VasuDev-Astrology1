@@ -2,8 +2,8 @@
 # art: one of the client's pictures in assets/img. group: 'love' or 'spirit' (for the related links).
 S = []
 
-S.append(dict(slug='love-problem-solution', service='Love problem solution', group='love', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='love-problem-solution', service='Love problem solution', group='love', art='svc-rings.jpg',
+ art_alt='Two wedding rings on a table with a couple standing apart behind',
  title='Love Problem Solution by Psychic Vasudev | Vedic Astrology, Worldwide',
  desc='Love problem solution with psychic and Vedic astrologer Vasudev: arguments, distance, a partner going cold or family pressure, read from both charts with remedies. WhatsApp video worldwide or in New York.',
  h1='Love problem solution',
@@ -28,8 +28,8 @@ S.append(dict(slug='love-problem-solution', service='Love problem solution', gro
       ('Is everything confidential','Yes. What you share is between you and Vasudev and is never passed on.'),
       ('Do remedies cost extra','The consultation includes the remedies he suggests for you to do yourself. Any puja done on your behalf is discussed and agreed first.')]))
 
-S.append(dict(slug='get-your-ex-love-back', service='Get your ex love back', group='love', art='svc-rings.jpg',
- art_alt='Two wedding rings on a table with a couple standing apart behind',
+S.append(dict(slug='get-your-ex-love-back', service='Get your ex love back', group='love', art='svc-breakup.jpg',
+ art_alt='A man and a woman sitting back to back in the dark',
  title='Get Your Ex Love Back | Psychic Vasudev, Vedic Astrology Guidance',
  desc='Want your ex back? Psychic and Vedic astrologer Vasudev reads whether a reunion is in your stars, when to reach out and remedies to heal the bond. Private consultations worldwide.',
  h1='Get your ex love back',
