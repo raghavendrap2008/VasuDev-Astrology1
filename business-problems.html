@@ -186,7 +186,9 @@
   .btn--secondary { border: 1px solid #f2b632; color: #f6c75a; background: transparent; }
   .btn--wa-solid { background: #12b76a; color: #fff; border: 0; box-shadow: 0 8px 24px rgb(18 183 106 / .3); }
   .ticker { overflow: hidden; border-block: 1px solid rgb(242 182 50 / .3); background: rgb(18 16 12 / .85); }
-  .ticker__track { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+  .ticker__track { display: flex; width: max-content; animation: ticker 45s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  @media (max-width: 767px) { .ticker span { padding: 11px 16px; font-size: 12px; } }
   .ticker__run { display: flex; align-items: center; flex: none; }
   .ticker span { padding: 14px 22px; font: 600 14px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #f6c75a; white-space: nowrap; }
   .ticker i { font-style: normal; color: rgb(242 182 50 / .6); font-size: 12px; }
@@ -343,7 +345,7 @@
   .banner__title { font: 700 clamp(30px, 4.2vw, 56px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance;
     background: linear-gradient(180deg, #fff6d8, #f2b632); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .banner__sub { font-size: 17px; color: #f3e6cc; max-width: 32ch; }
-  .banner__pic { position: relative; align-self: stretch; }
+  .banner__pic { position: relative; align-self: stretch; overflow: hidden; }
   .banner__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 6s linear; }
   .banner__pic::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #200508 0%, #200508 5%, rgb(32 5 8 / 0) 45%); }
   .banner__slide.is-active .banner__pic img { transform: scale(1.05); }
