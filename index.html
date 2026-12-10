@@ -225,14 +225,6 @@
   }
   @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
   /* spiritual healing: the client's chakra art, tall on the right */
-  #remedies { position: relative; isolation: isolate; }
-  #remedies::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(46%, 640px); z-index: -1; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/chakras.jpg) right center / cover no-repeat; }
-  @media (min-width: 1024px) {
-    #remedies .section-head { text-align: left; align-items: flex-start; margin-inline: 0; max-width: 54%; }
-    #remedies .section-head > * { width: auto; max-width: 100%; white-space: normal; }
-    #remedies .svc-grid { grid-template-columns: repeat(2, 1fr); max-width: 54%; }
-    #remedies .svc-cta { justify-content: flex-start; max-width: 54%; }
-  }
   /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
   #services, #questions { position: relative; isolation: isolate; }
   #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
@@ -248,7 +240,7 @@
   }
   .side-art { display: none; }
   @media (max-width: 1023px) {
-    #services::before, #remedies::before, #questions::before { display: none; }
+    #services::before, #questions::before { display: none; }
     .side-art { display: block; margin: 0 0 24px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 20px 50px rgb(0 0 0 / .5), 0 0 40px rgb(217 164 65 / .12); }
     .side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
@@ -392,7 +384,6 @@
         <h2 id="remedies-h">Psychic readings and spiritual healing</h2>
         <p>Eight more consultations to read what is ahead, and to clear what is holding you back.</p>
       </div>
-      <figure class="side-art"><img src="assets/img/chakras.jpg" alt="The seven chakras glowing from crown to root above a meditating figure" loading="lazy" style="object-position:50% 50%"></figure>
       <ul class="svc-grid">
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><h3 class="svc__name"><a href="/psychic-reading.html">Psychic reading</a></h3><p>Answers to the question on your mind: love, money, a move or a decision.</p><span class="svc__go">Read more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>
           <li class="svc"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><h3 class="svc__name"><a href="/palm-reading.html">Palm reading</a></h3><p>The lines of your hands for life path, health, love and career.</p><span class="svc__go">Read more<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span></li>

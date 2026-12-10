@@ -221,14 +221,6 @@
   }
   @media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
   /* spiritual healing: the client's chakra art, tall on the right */
-  #remedies { position: relative; isolation: isolate; }
-  #remedies::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(46%, 640px); z-index: -1; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/chakras.jpg) right center / cover no-repeat; }
-  @media (min-width: 1024px) {
-    #remedies .section-head { text-align: left; align-items: flex-start; margin-inline: 0; max-width: 54%; }
-    #remedies .section-head > * { width: auto; max-width: 100%; white-space: normal; }
-    #remedies .svc-grid { grid-template-columns: repeat(2, 1fr); max-width: 54%; }
-    #remedies .svc-cta { justify-content: flex-start; max-width: 54%; }
-  }
   /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
   #services, #questions { position: relative; isolation: isolate; }
   #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
@@ -244,7 +236,7 @@
   }
   .side-art { display: none; }
   @media (max-width: 1023px) {
-    #services::before, #remedies::before, #questions::before { display: none; }
+    #services::before, #questions::before { display: none; }
     .side-art { display: block; margin: 0 0 24px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 20px 50px rgb(0 0 0 / .5), 0 0 40px rgb(217 164 65 / .12); }
     .side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
   }
