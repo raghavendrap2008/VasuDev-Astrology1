@@ -21,86 +21,31 @@ for a, b in [('href="#services"', 'href="/#services"'), ('href="#readings"', 'hr
 header = header.replace('class="skip-link" href="/#top"', 'class="skip-link" href="#top"')
 WA = 'https://wa.me/19293227124?text='
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
-PAGES = [
- dict(slug='kundli-matching', service='Kundli matching', img='chart.jpg', alt='Brass oil lamps burning at an evening puja', pos='60% 50%',
-  title='Kundli Matching for Marriage | Vedic Astrologer Vasudev',
-  desc='Kundli matching by Vedic astrologer Vasudev: Ashtakoota gun milan out of 36, Manglik check, Nadi and Bhakoot dosha and both seventh houses. Online worldwide or in New York.',
-  h1='Kundli matching for marriage',
-  lead='Vasudev compares both birth charts by the Ashtakoota system, then reads the seventh houses, Manglik status and dashas, for couples and families in any country.',
-  covers_h='What the match covers', covers_p='The 36-point score is the start. The full charts decide the advice.',
-  covers=[('Gun milan out of 36','The eight kootas, from Varna and Tara to Gana, Bhakoot and Nadi, scored for both of you.'),
-          ('Manglik check','Mangal dosha in both charts, and whether it is cancelled by the other chart.'),
-          ('Nadi and Bhakoot dosha','What each one means for health, children and money, and when the classical rules cancel it.'),
-          ('Both seventh houses','The house of marriage, its lord, Venus and Jupiter: the nature of the bond beyond the score.'),
-          ('Dasha timing','The planetary periods both of you are entering, and when they support the wedding.'),
-          ('Remedies if needed','A mantra, a puja or a fast, only where the charts call for one.')],
-  side_img='remedies.jpg', side_alt='A rudraksha mala of 108 beads for mantra japa',
-  steps=[('Send both birth details','Names, dates, exact times and towns of birth for the bride and groom.'),
-         ('Both charts are cast','Vasudev draws up both kundlis and the navamsa, and scores the kootas.'),
-         ('Your consultation','On WhatsApp video, by phone, or in person in New York, with the family if you wish.')],
-  faq=[('Is 18 points enough','By tradition, 18 of 36 is the minimum, but a strong seventh house can matter more than a few points, so both charts are read in full.'),
-       ('Matching without a birth time','The score comes from the Moon nakshatra, which a date usually fixes, but the Manglik check needs the ascendant, so the time matters.'),
-       ('Matching for a love marriage','The match shows where the two charts support each other and where a remedy helps, so many couples ask for it before the wedding.')]),
- dict(slug='marriage-timing', service='Marriage timing', img='ch-aarti.jpg', alt='A priest raising the lamp at the evening Ganga aarti on Assi Ghat, Varanasi', pos='78% 50%',
-  title='Marriage Timing by Birth Chart | Vedic Astrologer Vasudev',
-  desc='When will I get married? Vedic astrologer Vasudev reads your seventh house, dashas and Jupiter and Saturn transits for marriage timing, delays and wedding dates. Online worldwide.',
-  h1='Marriage timing by your birth chart',
-  lead='Vasudev reads your seventh house, running dasha and the transits of Jupiter and Saturn, to show when marriage is likely and what is causing a delay.',
-  covers_h='What the reading covers', covers_p='Timing comes from your own chart, never from a general prediction.',
-  covers=[('The seventh house','The house of marriage, its lord and the planets in it, read in the birth chart and the navamsa.'),
-          ('Venus and Jupiter','The two planets of partnership: their strength shows the kind of marriage and its season.'),
-          ('Dasha and antardasha','The planetary periods that bring marriage, with the months when they are strongest.'),
-          ('Jupiter and Saturn transits','When both pass over your seventh house or its lord, the classical sign of a wedding year.'),
-          ('Causes of delay','Saturn, Rahu, Mangal dosha or a weak seventh lord, and what each one asks of you.'),
-          ('Wedding muhurat','Once the year is clear, auspicious dates for the engagement and the wedding.')],
-  side_img='trad-3.jpg', side_alt='A clay diya burning in the dark',
-  steps=[('Send your birth details','Your date, exact time and town of birth, by WhatsApp or the form.'),
-         ('The periods are worked out','Vasudev studies your dashas and the transits for the next few years.'),
-         ('Your consultation','The likely years, any cause of delay and simple remedies, on video, phone or in person.')],
-  faq=[('Why marriage is delayed','Most delays come from Saturn, Rahu or Mars aspecting the seventh house, or from a dasha that does not touch marriage yet.'),
-       ('Remedies for a delay','Mantras, fasts on the day of the planet concerned and charity come first; a gemstone only if your chart supports it.'),
-       ('After the timing is known','Vasudev can match your kundli with a proposal and pick a muhurat for the engagement and the wedding.')]),
- dict(slug='vastu', service='Vastu for home and office', img='trad-3.jpg', alt='A clay diya burning in the dark', pos='50% 50%',
-  title='Vastu Consultation for Home and Office | Vasudev, Online Worldwide',
-  desc='Vastu Shastra consultation by Vasudev for your home, apartment or office: entrance, kitchen, bedroom and puja room directions, with corrections that need no demolition. Online worldwide.',
-  h1='Vastu for your home and office',
-  lead='Send your floor plan with north marked, and Vasudev reviews each room by Vastu Shastra, with changes you can make without breaking a single wall.',
-  covers_h='What the consultation covers', covers_p='Each direction has its own deity and element, and each room has its best place.',
-  covers=[('The main entrance','The door that brings energy into the house, and the best facing for your family.'),
-          ('Kitchen in the southeast','The corner of Agni, the fire element, and what to do when the stove sits elsewhere.'),
-          ('Bedroom in the southwest','The direction of stability for the head of the house, and where the bed should face.'),
-          ('Puja room in the northeast','Ishanya, the most sacred corner, kept light, open and clean.'),
-          ('Office and desk','The seat, the desk and the cash box, facing north or east for work and money.'),
-          ('Corrections without demolition','Placement, colours, mirrors and small changes that suit rented homes too.')],
-  side_img='chart.jpg', side_alt='Brass oil lamps burning at an evening puja',
-  steps=[('Send the floor plan','A plan or a hand sketch with north marked, and a few photographs of each room.'),
-         ('Vasudev studies each direction','Every room is checked against its zone, with your birth chart if you share it.'),
-         ('Your consultation','On a WhatsApp video call or in person, with a written list of the changes.')],
-  faq=[('Vastu for a rented apartment','Most corrections are about placement and colour, so they work without changes to the building.'),
-       ('A Vastu review from abroad','A floor plan with north marked and a video call are enough for a full review in any country.'),
-       ('Before buying a house','Send the plan before you sign, and Vasudev checks the entrance, the slope and the main rooms first.')]),
-]
+sys.path.insert(0, f'{root}/tools')
+from services_content import S as PAGES
+
 def page(p):
-    msg = f'Namaste Vasudev ji, I would like to book: {p["service"]}.'
+    e = html.escape
+    msg = f'Namaste Vasudev ji, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
-    others = ''.join(f'<li><a href="/{q["slug"]}.html">{q["service"]}</a></li>' for q in PAGES if q is not p)
+    related = [q for q in PAGES if q is not p and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
+    rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
     ld = [{"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
            "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":"Worldwide",
-           "provider":{"@type":"ProfessionalService","name":"Vasudev, Vedic Astrologer","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
+           "provider":{"@type":"ProfessionalService","name":"Vasudev, Psychic and Vedic Astrologer","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
                        "address":{"@type":"PostalAddress","streetAddress":"Queens","addressLocality":"Queens","addressRegion":"NY","postalCode":"","addressCountry":"US"}}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q+'?',"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"Vasudev","item":"https://psychicvasu.com/"},
             {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
-    e = html.escape
-    rows = '\n'.join(f'          <li><span class="rows__name">{e(a)}</span><p>{e(b)}</p></li>' for a, b in p['covers'])
-    half = len(p['covers']) // 2
-    rows_a = '\n'.join(rows.split('\n')[:half]); rows_b = '\n'.join(rows.split('\n')[half:])
-    steps = '\n'.join(f'          <li><span class="rows__name">{e(a)}</span><p>{e(b)}</p></li>' for a, b in p['steps'])
-    faq = '\n'.join(f'          <div class="faq__item"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in p['faq'])
-    foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">Book {e(p["service"].lower() if p["slug"]!="vastu" else "a Vastu consultation")} with Vasudev</h2>') \
-                 .replace('<a class="btn btn--primary btn--xl btn--wide" href="/#book">Book a reading', f'<a class="btn btn--primary btn--xl btn--wide" href="{e(wa)}">Book on WhatsApp') \
-                 
-    return f'''{head_top}
+    about = '\n'.join(f'        <p>{e(x)}</p>' for x in p['about'])
+    signs = '\n'.join(f'          <li>{e(x)}</li>' for x in p['signs'])
+    helps = '\n'.join(f'          <li class="sp-card"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in p['helps'])
+    steps = '\n'.join(f'          <li><span class="sp-step">{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(p['steps']))
+    faq = '\n'.join(f'          <details class="sp-faq"><summary>{e(a)}?</summary><p>{e(b)}</p></details>' for a, b in p['faq'])
+    foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">Talk to Vasudev about {e(p["service"].lower())}</h2>')
+    foot = foot.replace('https://wa.me/19293227124?text=Namaste%20Vasudev%20ji%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
+    return f"""{head_top}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p['title'])}</title>
@@ -108,79 +53,138 @@ def page(p):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
-<meta property="og:image" content="https://psychicvasu.com/share.jpg">
+<meta property="og:image" content="https://psychicvasu.com/assets/img/{p['art']}">
 <meta property="og:url" content="https://psychicvasu.com/{p['slug']}.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#140d08">
+<meta name="theme-color" content="#0a0908">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 {fonts_css}
 {early}
 {style}
-<style>@media (min-width:1024px){{.hero--photo::before{{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgb(14 9 6 / .85) 0%,rgb(14 9 6 / .55) 40%,transparent 68%)}}.hero--photo .wrap{{position:relative;z-index:2}}}}</style>
+<style>
+  main > section {{ height: auto !important; min-height: 0 !important; }}
+  .sp-hero {{ padding-top: calc(var(--padt, 96px) + 64px); }}
+  .sp-hero .wrap {{ display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }}
+  .sp-hero h1 {{ font-size: clamp(38px, 5vw, 68px); line-height: 1.05; margin: 18px 0 20px; background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
+  .sp-hero .hero__lead {{ font-size: 18px; line-height: 1.65; color: var(--p-ink); max-width: 56ch; }}
+  .sp-hero .btn-row {{ margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }}
+  .sp-crumb {{ font-size: 13px; color: var(--p-muted); margin-bottom: 14px; }}
+  .sp-crumb a {{ color: #f2b632; }}
+  .sp-art {{ margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 24px 60px rgb(0 0 0 / .55), 0 0 50px rgb(217 164 65 / .12); }}
+  .sp-art img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+  .sp-about {{ max-width: 820px; }}
+  .sp-about p {{ font-size: 17px; line-height: 1.8; color: var(--p-ink); margin: 0 0 18px; }}
+  .sp-signs {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
+  .sp-signs li {{ position: relative; padding: 18px 18px 18px 48px; border-radius: 14px; border: 1px solid rgb(217 164 65 / .22); background: rgb(30 26 18 / .55); font-size: 15.5px; line-height: 1.5; }}
+  .sp-signs li::before {{ content: "✦"; position: absolute; left: 18px; top: 17px; color: #f2b632; }}
+  .sp-cards {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }}
+  .sp-card {{ padding: 24px 22px; border-radius: 18px; border: 1px solid rgb(217 164 65 / .22); border-top: 2px solid #f2b632; background: linear-gradient(180deg, rgb(44 38 26 / .55), rgb(18 16 12 / .7)); }}
+  .sp-card h3, .sp-steps h3 {{ margin: 0 0 8px; font: 700 18px/1.3 var(--font-display); color: #f5efe0; }}
+  .sp-card p, .sp-steps p {{ margin: 0; font-size: 15px; line-height: 1.6; color: var(--p-muted); }}
+  .sp-steps {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }}
+  .sp-steps li {{ padding: 26px 22px; border-radius: 18px; border: 1px solid rgb(217 164 65 / .22); background: rgb(30 26 18 / .55); }}
+  .sp-step {{ width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 14px; background: radial-gradient(circle at 35% 30%, #ffe08a, #f0a516 70%); color: #1a1205; font: 700 17px/1 var(--font-text); box-shadow: 0 0 20px rgb(242 170 30 / .4); }}
+  .sp-faqs {{ max-width: 860px; display: grid; gap: 12px; }}
+  .sp-faq {{ border-radius: 14px; border: 1px solid rgb(217 164 65 / .25); background: rgb(30 26 18 / .55); padding: 0 22px; }}
+  .sp-faq summary {{ cursor: pointer; list-style: none; padding: 20px 28px 20px 0; position: relative; font: 600 17px/1.4 var(--font-text); color: #f0c46a; }}
+  .sp-faq summary::-webkit-details-marker {{ display: none; }}
+  .sp-faq summary::after {{ content: "+"; position: absolute; right: 0; top: 16px; font-size: 24px; color: #f2b632; }}
+  .sp-faq[open] summary::after {{ content: "−"; }}
+  .sp-faq p {{ margin: 0 0 20px; font-size: 15.5px; line-height: 1.7; color: var(--p-ink); }}
+  .sp-rel {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }}
+  .rel {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgb(217 164 65 / .25); color: #f5efe0; text-decoration: none; font: 600 16px/1.3 var(--font-display); transition: border-color .2s, transform .2s; }}
+  .rel:hover {{ border-color: #f2b632; transform: translateY(-2px); }}
+  .rel .m-arrow {{ color: #f2b632; }}
+  .sp-cta {{ margin-top: 32px; }}
+  @media (max-width: 1023px) {{
+    .sp-hero .wrap {{ grid-template-columns: 1fr; gap: 32px; }}
+    .sp-signs, .sp-cards, .sp-rel {{ grid-template-columns: repeat(2, 1fr); }}
+    .sp-steps {{ grid-template-columns: repeat(2, 1fr); }}
+  }}
+  @media (max-width: 639px) {{
+    .sp-hero {{ padding-top: 96px; }}
+    .sp-hero .btn-row .btn {{ width: 100%; }}
+    .sp-signs, .sp-cards, .sp-rel, .sp-steps {{ grid-template-columns: 1fr; gap: 10px; }}
+    .sp-about p {{ font-size: 16px; }}
+  }}
+</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 {header}
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/{p['img']}" alt="{e(p['alt'])}" style="--ly-pos: {p['pos']}; --ly-pos-phone: {p['pos']}" fetchpriority="high">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <p class="eyebrow">Vedic astrology with Vasudev</p>
+  <section class="section sp-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / {e(p['service'])}</p>
+        <p class="eyebrow">Psychic and Vedic astrology with Vasudev</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="{e(wa)}">Book on WhatsApp{ARROW}</a>
-          <a class="btn btn--secondary" href="/#services">See all 16 services</a>
+          <a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a>
         </div>
       </div>
-    </div></div>
+      <figure class="sp-art"><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"></figure>
+    </div>
   </section>
 
-  <section class="section" id="covers" aria-labelledby="covers-h">
+  <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The reading</p>
-        <h2 id="covers-h">{e(p['covers_h'])}</h2>
-        <p>{e(p['covers_p'])}</p>
-      </div>
-      <div class="grid grid--top">
-        <ul class="rows services card span-4">
-{rows_a}
-        </ul>
-        <ul class="rows services card span-4">
-{rows_b}
-        </ul>
-        <div class="span-4 svc-side">
-          <div class="split-photo"><img src="assets/img/{p['side_img']}" alt="{e(p['side_alt'])}" loading="lazy"></div>
-          <a class="btn btn--primary svc-cta" href="{e(wa)}">Book on WhatsApp{ARROW}</a>
-        </div>
+      <div class="section-head"><p class="eyebrow">About this service</p><h2 id="about-h">How Vasudev approaches {e(p['service'].lower())}</h2></div>
+      <div class="sp-about">
+{about}
       </div>
     </div>
   </section>
 
+  <section class="section" id="signs" aria-labelledby="signs-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Is this for you</p><h2 id="signs-h">Signs you may need this reading</h2></div>
+      <ul class="sp-signs">
+{signs}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="helps" aria-labelledby="helps-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">What you get</p><h2 id="helps-h">How Vasudev helps</h2></div>
+      <ul class="sp-cards">
+{helps}
+      </ul>
+      <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Ask Vasudev on WhatsApp{ARROW}</a></div>
+    </div>
+  </section>
+
   <section class="section" id="process" aria-labelledby="process-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <p class="eyebrow">The process</p>
-          <h2 id="process-h">How it works</h2>
-        </div>
-        <ol class="rows steps">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">The process</p><h2 id="process-h">How it works</h2></div>
+      <ol class="sp-steps">
 {steps}
-        </ol>
-      </div>
-      <div class="span-5 start-8">
-        <div class="section-head"><p class="eyebrow">Before you book</p>
-        <h2 id="faq-h">Common questions</h2></div>
-        <div class="faq card">
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Before you book</p><h2 id="faq-h">Questions about {e(p['service'].lower())}</h2></div>
+      <div class="sp-faqs">
 {faq}
-        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">Other services from Vasudev</h2></div>
+      <ul class="sp-rel">
+{rel}
+      </ul>
     </div>
   </section>
 </main>
@@ -192,7 +196,8 @@ def page(p):
 {scripts}
 </body>
 </html>
-'''
+"""
+assert len(PAGES) == 16 and len({p['slug'] for p in PAGES}) == 16
 for p in PAGES:
     open(f'{root}/{p["slug"]}.html', 'w').write(page(p))
     print('wrote', p['slug'])
