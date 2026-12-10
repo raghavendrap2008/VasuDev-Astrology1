@@ -28,8 +28,8 @@ S.append(dict(slug='love-problem-solution', service='Love problem solution', gro
       ('Is everything confidential','Yes. What you share is between you and Vasudev and is never passed on.'),
       ('Do remedies cost extra','The consultation includes the remedies he suggests for you to do yourself. Any puja done on your behalf is discussed and agreed first.')]))
 
-S.append(dict(slug='get-your-ex-love-back', service='Get your ex love back', group='love', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='get-your-ex-love-back', service='Get your ex love back', group='love', art='svc-rings.jpg',
+ art_alt='Two wedding rings on a table with a couple standing apart behind',
  title='Get Your Ex Love Back | Psychic Vasudev, Vedic Astrology Guidance',
  desc='Want your ex back? Psychic and Vedic astrologer Vasudev reads whether a reunion is in your stars, when to reach out and remedies to heal the bond. Private consultations worldwide.',
  h1='Get your ex love back',
@@ -54,8 +54,8 @@ S.append(dict(slug='get-your-ex-love-back', service='Get your ex love back', gro
       ('How soon will I know','Most clients get a clear picture in the first consultation, with timing for the months ahead.'),
       ('Is it private','Completely. Your story stays between you and Vasudev.')]))
 
-S.append(dict(slug='breakup-relationship-problems', service='Breakup and relationship problems', group='love', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='breakup-relationship-problems', service='Breakup and relationship problems', group='love', art='svc-breakup.jpg',
+ art_alt='A couple sitting back to back in silhouette',
  title='Breakup and Relationship Problems | Psychic Vasudev, Worldwide',
  desc='Help with breakups, trust, jealousy and family pressure from psychic and Vedic astrologer Vasudev. Clarity from your chart, honest guidance and simple remedies. WhatsApp video worldwide.',
  h1='Breakup and relationship problems',
@@ -106,8 +106,8 @@ S.append(dict(slug='marriage-timing', service='Marriage timing', group='love', a
       ('Do I need my exact birth time','Yes for timing. If you are unsure, a known life event can help correct it.'),
       ('Can you help my son or daughter','Yes. Parents often book for their children, with the child\'s birth details.')]))
 
-S.append(dict(slug='divorce-separation', service='Divorce and separation issues', group='love', art='sage.jpg',
- art_alt='A sage in robes reading a glowing golden book inside a halo of light',
+S.append(dict(slug='divorce-separation', service='Divorce and separation issues', group='love', art='svc-divorce.jpg', art_wide=True,
+ art_alt='A couple walking away on separate paths past a broken heart and a divorce sign',
  title='Divorce and Separation Guidance | Psychic Vasudev, Vedic Astrology',
  desc='Calm guidance on divorce and separation from psychic and Vedic astrologer Vasudev: whether to rebuild or part, the timing of each step and remedies for peace. Private, worldwide.',
  h1='Divorce and separation issues',
@@ -132,8 +132,8 @@ S.append(dict(slug='divorce-separation', service='Divorce and separation issues'
       ('What about the children','Vasudev\'s guidance always keeps the children\'s wellbeing in mind.'),
       ('Is it confidential','Yes. Nothing you share is passed on.')]))
 
-S.append(dict(slug='family-problems', service='Family problems', group='love', art='sage.jpg',
- art_alt='A sage in robes reading a glowing golden book inside a halo of light',
+S.append(dict(slug='family-problems', service='Family problems', group='love', art='svc-family.jpg',
+ art_alt='A family arguing around an elderly man sitting in an armchair',
  title='Family Problems Solution | Psychic Vasudev, Vedic Astrology',
  desc='Disputes with parents, in-laws or children, property quarrels or a house without peace: psychic and Vedic astrologer Vasudev reads the cause and gives remedies to bring harmony home.',
  h1='Family problems',
@@ -236,8 +236,8 @@ S.append(dict(slug='psychic-reading', service='Psychic reading', group='spirit',
       ('Will you tell me everything you see','Vasudev shares what is helpful and is honest about difficult things, with care.'),
       ('How long is a reading','Usually 30 to 45 minutes.')]))
 
-S.append(dict(slug='palm-reading', service='Palm reading', group='spirit', art='chakras.jpg',
- art_alt='The seven chakras glowing from crown to root above a meditating figure',
+S.append(dict(slug='palm-reading', service='Palm reading', group='spirit', art='svc-palm.jpg',
+ art_alt='An old palmistry chart of a hand with the lines and mounts labelled',
  title='Palm Reading with Vasudev | Hast Rekha, Online or in New York',
  desc='Palm reading by Vasudev: the life, head, heart and fate lines, the mounts and the shape of your hands for life path, love, health and career. By video worldwide or in person in New York.',
  h1='Palm reading',
@@ -262,8 +262,8 @@ S.append(dict(slug='palm-reading', service='Palm reading', group='spirit', art='
       ('Can I combine it with a horoscope reading','Yes, and many clients do.'),
       ('Is it suitable as a gift','Yes. Palm readings are a popular gift.')]))
 
-S.append(dict(slug='horoscope-reading', service='Horoscope reading', group='spirit', art='zodiac.jpg',
- art_alt='A gold zodiac wheel with the twelve signs on a starry night sky',
+S.append(dict(slug='horoscope-reading', service='Horoscope reading', group='spirit', art='svc-money.jpg',
+ art_alt='A worried man at a table counting bills and receipts',
  title='Horoscope Reading by Vedic Astrologer Vasudev | Birth Chart, Worldwide',
  desc='A full Vedic horoscope reading by Vasudev: your birth chart, nakshatra and running dasha for career, money, health, love and the year ahead. By WhatsApp video worldwide or in New York.',
  h1='Horoscope reading',
@@ -288,8 +288,8 @@ S.append(dict(slug='horoscope-reading', service='Horoscope reading', group='spir
       ('Will you recommend a gemstone','Only if your chart clearly supports it. Mantras and charity come first.'),
       ('How often should I get a reading','Many clients return once a year or when a new dasha begins.')]))
 
-S.append(dict(slug='spiritual-healing', service='Spiritual healing', group='spirit', art='chakras.jpg',
- art_alt='The seven chakras glowing from crown to root above a meditating figure',
+S.append(dict(slug='spiritual-healing', service='Spiritual healing', group='spirit', art='svc-healing.jpg',
+ art_alt='A glowing figure meditating with hands joined, wrapped in soft light',
  title='Spiritual Healing with Vasudev | Mantra, Prayer and Energy Work',
  desc='Spiritual healing with Vasudev: mantra, prayer and energy work to lift stress, fear and heaviness and to rebalance the chakras. By WhatsApp video worldwide or in person in New York.',
  h1='Spiritual healing',
@@ -314,8 +314,8 @@ S.append(dict(slug='spiritual-healing', service='Spiritual healing', group='spir
       ('What should I do before a session','Find a quiet place, sit comfortably and have water nearby.'),
       ('Is it connected to any religion','It draws on Indian spiritual tradition, and people of every faith are welcome.')]))
 
-S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit', art='shiva.jpg',
- art_alt='Lord Shiva with many arms, hands joined above his head in a beam of light',
+S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit', art='svc-bad-luck.jpg',
+ art_alt='A No Luck sign on a wooden pole tangled with dry vines',
  title='Bad Luck Removal | Psychic Vasudev, Vedic Remedies',
  desc='When everything keeps going wrong: psychic and Vedic astrologer Vasudev reads the planets behind a run of bad luck, such as Sade Sati or a hard dasha, and gives remedies to turn it.',
  h1='Bad luck removal',
@@ -340,8 +340,8 @@ S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit
       ('What is Sade Sati','The seven and a half years Saturn takes to cross the signs around your moon.'),
       ('Is it confidential','Yes, always.')]))
 
-S.append(dict(slug='evil-eye-removal', service='Evil eye and negative energy', group='spirit', art='shiva.jpg',
- art_alt='Lord Shiva with many arms, hands joined above his head in a beam of light',
+S.append(dict(slug='evil-eye-removal', service='Evil eye and negative energy', group='spirit', art='svc-evil-eye.jpg',
+ art_alt='A charcoal drawing of a lone figure surrounded by staring eyes',
  title='Evil Eye and Negative Energy Removal | Psychic Vasudev',
  desc='Nazar dosha and negative energy cleared from you, your family and your home by psychic Vasudev: reading, cleansing, protective mantras and simple home remedies. Worldwide.',
  h1='Evil eye and negative energy',
@@ -366,8 +366,8 @@ S.append(dict(slug='evil-eye-removal', service='Evil eye and negative energy', g
       ('How often should I cleanse','Many families do a simple cleansing weekly, and a fuller one when needed.'),
       ('Will you tell me who is responsible','Vasudev focuses on clearing and protecting you, not on blaming others.')]))
 
-S.append(dict(slug='black-magic-removal', service='Black magic and witchcraft removal', group='spirit', art='shiva.jpg',
- art_alt='Lord Shiva with many arms, hands joined above his head in a beam of light',
+S.append(dict(slug='black-magic-removal', service='Black magic and witchcraft removal', group='spirit', art='svc-black-magic.jpg',
+ art_alt='A stitched cloth doll with pins in its heart, in black and white',
  title='Black Magic and Witchcraft Removal | Spiritual Protection with Vasudev',
  desc='Spiritual protection and cleansing from psychic Vasudev for those who feel black magic, a curse or witchcraft at work: an honest reading, cleansing prayers and lasting protection. Worldwide.',
  h1='Black magic and witchcraft removal',
@@ -392,8 +392,8 @@ S.append(dict(slug='black-magic-removal', service='Black magic and witchcraft re
       ('Should I still see a doctor','Always, for any physical or mental symptoms. Spiritual care is a complement.'),
       ('Is everything kept private','Yes. Nothing you share is passed on.')]))
 
-S.append(dict(slug='addiction-problems', service='Drinking and addiction problems', group='spirit', art='chakras.jpg',
- art_alt='The seven chakras glowing from crown to root above a meditating figure',
+S.append(dict(slug='addiction-problems', service='Drinking and addiction problems', group='spirit', art='svc-addiction.jpg',
+ art_alt='A dark red poster of a hand reaching out under the word addiction',
  title='Spiritual Support for Drinking and Addiction | Psychic Vasudev',
  desc='Spiritual support and Vedic remedies from Vasudev for a loved one struggling with drinking, smoking or other addiction, alongside proper medical help. Private consultations worldwide.',
  h1='Drinking and addiction problems',

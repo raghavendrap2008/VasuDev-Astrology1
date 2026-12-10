@@ -129,7 +129,7 @@ def page(p):
           <a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a>
         </div>
       </div>
-      <figure class="sp-art"><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"></figure>
+      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"></figure>
     </div>
   </section>
 
