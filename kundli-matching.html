@@ -232,6 +232,23 @@
   @media (max-width: 1023px) {
     #remedies::before { width: 70%; opacity: .45; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/chakras.jpg) center / cover no-repeat; }
   }
+  /* the client's art as tall side grounds: zodiac left of love services, the sage right of questions */
+  #services, #questions { position: relative; isolation: isolate; }
+  #services::before { content: ""; position: absolute; inset: 0 auto 0 0; width: min(44%, 620px); z-index: -1; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
+  #questions::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(44%, 620px); z-index: -1; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 30%), linear-gradient(180deg, #0a0908 0%, rgb(10 9 8 / 0) 12%, rgb(10 9 8 / 0) 88%, #0a0908 100%), url(assets/img/sage.jpg) center / cover no-repeat; }
+  @media (min-width: 1024px) {
+    #services .wrap > * { margin-left: auto; max-width: 54%; }
+    #services .section-head { text-align: left; align-items: flex-start; margin-right: 0; }
+    #services .section-head > * { width: auto; max-width: 100%; white-space: normal; }
+    #services .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    #services .svc-cta { justify-content: flex-start; }
+    #questions .span-6 { margin-inline: 0; max-width: 54%; }
+    #questions .section-head { text-align: left; align-items: flex-start; }
+  }
+  @media (max-width: 1023px) {
+    #services::before { width: 70%; opacity: .4; background: linear-gradient(270deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/zodiac.jpg) center / cover no-repeat; }
+    #questions::before { width: 70%; opacity: .4; background: linear-gradient(90deg, #0a0908 0%, rgb(10 9 8 / 0) 45%), url(assets/img/sage.jpg) center / cover no-repeat; }
+  }
   /* the client's floating contact buttons (the brief asks for them): WhatsApp, call, map */
   .float-contact { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
   .float-contact a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); box-shadow: 0 6px 20px rgb(0 0 0 / .45); transition: transform .18s ease, box-shadow .18s ease; }
