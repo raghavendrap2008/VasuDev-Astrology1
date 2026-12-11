@@ -378,6 +378,15 @@
   @media (prefers-reduced-motion: reduce) { .banner__track, .banner__pic img { transition: none; } }
   #hero-h { font-size: clamp(30px, 3.6vw, 54px); max-width: 18ch; }
   .hero__kicker { color: #f2b632; margin-bottom: 14px; }
+  /* phones: no live blur behind the bars and no slow photo zoom, so scrolling stays smooth */
+  @media (max-width: 1023px) {
+    .nav, .actionbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .nav { background: #0a0908 !important; }
+    .banner__slide.is-active .banner__pic img { transform: none; }
+    body::after, .actionbar .btn--wa, .float-contact a.is-wa { animation: none !important; }
+  }
+  .banner__track, .ticker__track { will-change: transform; }
+  .banner { contain: paint; }
   /* ---------- about ---------- */
   .about-copy { display: grid; gap: 18px; max-width: 72ch; font-size: 18px; line-height: 1.7; color: var(--muted, #d8ccb0); }
   .about-copy p:first-child { color: var(--ink); }
@@ -389,7 +398,7 @@
   .footer__disclaimer { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgb(217 164 65 / .2); font-size: 13px; line-height: 1.6; color: var(--p-inv-muted, #b9ad92); max-width: 110ch; }
 </style>
 <script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gl')}catch(e){}</script>
-<script type="module" src="assets/js/hero3d.js?v=2"></script>
+<script type="module" src="assets/js/hero3d.js?v=3"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Psychic Vasudev", "description": "Psychic readings, love and relationship problem solutions, spiritual healing, black magic and negative energy removal, psychic and astrology guidance, by WhatsApp video and phone worldwide or in person in Queens, New York.", "url": "https://psychicvasu.com/", "image": "https://psychicvasu.com/share.jpg", "telephone": "+1-929-322-7124", "address": {"@type": "PostalAddress", "addressLocality": "Queens", "addressRegion": "NY", "addressCountry": "US"}, "areaServed": "Worldwide", "knowsAbout": ["Psychic reading", "Love problem solution", "Spiritual healing", "Palm reading", "Astrology", "Black magic removal", "Evil eye removal", "Bad luck removal"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Astrology consultations", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Love problem solution"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Get your ex love back"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Breakup and relationship problems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marriage timing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Divorce and separation issues"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Family problems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marriage compatibility"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vastu for home and office"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Psychic reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Palm reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Horoscope reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spiritual healing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bad luck removal"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Evil eye and negative energy"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Black magic and witchcraft removal"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drinking and addiction problems"}}]}}</script>
 </head>
 <body>
@@ -603,9 +612,9 @@
   dots.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
   b.addEventListener('mouseenter', () => clearInterval(t)); b.addEventListener('mouseleave', play);
   b.addEventListener('focusin', () => clearInterval(t)); b.addEventListener('focusout', play);
-  let x0 = null;
-  b.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; clearInterval(t); }, { passive: true });
-  b.addEventListener('touchend', e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; } play(); });
+  let x0 = null, y0 = 0;
+  b.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; clearInterval(t); }, { passive: true });
+  b.addEventListener('touchend', e => { if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1)); x0 = null; } play(); });
   go(0); play();
 })();
 </script>
