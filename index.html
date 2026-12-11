@@ -466,7 +466,11 @@
     v.className = c.className + ' hero__vid'; v.setAttribute('aria-hidden', 'true');
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.poster = 'assets/img/hero-orbit.jpg?v=2'; v.src = 'assets/video/hero-orbit.mp4?v=2';
+    v.poster = 'assets/img/hero-orbit.jpg?v=2'; const mp4 = 'assets/video/hero-orbit.mp4?v=3', webm = 'assets/video/hero-orbit.webm?v=3';
+    // Apple decodes H.264 in hardware; Android Chrome gets VP9, which it can always decode in software
+    const apple = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
+    v.src = !apple && v.canPlayType('video/webm; codecs="vp9"') ? webm : mp4;
+    v.addEventListener('error', () => { if (!v.src.includes('.mp4')) { v.src = mp4; v.play().catch(() => {}); } }, { once: true });
     c.replaceWith(v); document.querySelector('.hero').classList.add('is-3d');
     // some phones (battery saver, in-app browsers) refuse autoplay: start on the first touch or scroll instead
     const kick = () => { if (v.paused) v.play().catch(() => {}); };
