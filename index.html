@@ -318,6 +318,7 @@
   .logo--footer .logo__mark { width: 52px; height: 52px; }
   .logo--footer .logo__name { font-size: 26px; }
   @media (max-width: 639px) { .nav__logo .logo__mark { width: 36px; height: 36px; } .logo__name { font-size: 18px; } .logo__top { font-size: 9px; } }
+  .hero.is-3d .hero__vid { display: block; opacity: 1; } /* the video needs no WebGL, so show it on every phone */
   .hero__vid { object-fit: cover; object-position: 50% 0 !important; top: 0 !important; }
   .hero { overflow: hidden; }
   /* ---------- phone number beside the logo ---------- */
@@ -467,7 +468,11 @@
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     v.poster = 'assets/img/hero-orbit.jpg?v=2'; v.src = 'assets/video/hero-orbit.mp4?v=2';
     c.replaceWith(v); document.querySelector('.hero').classList.add('is-3d');
-    v.play().catch(() => {});
+    // some phones (battery saver, in-app browsers) refuse autoplay: start on the first touch or scroll instead
+    const kick = () => { if (v.paused) v.play().catch(() => {}); };
+    kick(); ['touchstart', 'scroll', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
+    v.addEventListener('playing', () => ['touchstart', 'scroll', 'click'].forEach(t => removeEventListener(t, kick)));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   } else import('./assets/js/hero3d.js?v=8');
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Psychic Vasudev", "alternateName": ["Psychic Vasu", "Vasudev"], "url": "https://psychicvasu.com/"}</script>
