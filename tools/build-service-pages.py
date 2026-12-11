@@ -57,7 +57,9 @@ def page(p, v=None):
 <meta property="og:url" content="https://psychicvasu.com/{p['slug']}.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0908">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -233,7 +235,9 @@ def prayers_page():
 <meta property="og:url" content="https://psychicvasu.com/prayers.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://psychicvasu.com/prayers.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0908">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -336,7 +340,9 @@ def reviews_page():
 <meta property="og:url" content="https://psychicvasu.com/reviews.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://psychicvasu.com/reviews.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0908">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -462,7 +468,9 @@ def not_found():
 <base href="/">
 <title>Page not found | Psychic Vasudev</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0908">
 {fonts_css}
 {early}
