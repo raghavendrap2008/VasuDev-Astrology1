@@ -158,8 +158,8 @@ S.append(dict(slug='family-problems', service='Family problems', group='love', a
       ('Can you help with a child\'s behaviour','Yes. A child\'s chart often shows the period they are in and how to support them.'),
       ('Is it private','Yes. Family matters stay within the family.')]))
 
-S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='love', art='svc-rings.jpg',
- art_alt='Two wedding rings on a table with a couple standing apart behind',
+S.append(dict(slug='kundli-matching', service='Marriage compatibility', group='love', art='svc-rama-sita.jpg', art_pos='50% 100%',
+ art_alt='Painting of Lord Rama and Sita walking together in a flowering garden',
  title='Kundli Matching for Marriage | Vedic Astrologer Vasudev',
  desc='Kundli matching by Vedic astrologer Vasudev: Ashtakoota gun milan out of 36, Manglik check, Nadi and Bhakoot dosha and both seventh houses. Online worldwide or in New York.',
  h1='Kundli matching for marriage',
