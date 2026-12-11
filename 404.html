@@ -372,6 +372,9 @@
     .nav { background: #0a0908 !important; }
     .banner__slide.is-active .banner__pic img { transform: none; }
     body::after, .actionbar .btn--wa, .float-contact a.is-wa { animation: none !important; }
+    body::after { display: none; }
+    body::before { transform: translateZ(0); }
+    html.pop-on [data-pop] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   }
   .banner__track, .ticker__track { will-change: transform; }
   .banner { contain: paint; }
