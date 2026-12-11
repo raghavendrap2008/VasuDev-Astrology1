@@ -187,7 +187,7 @@ for i, x in enumerate(LOCS):
               msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
               close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
               eyebrow=f'Serving {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}'),
-              crumb='Locations', area={"@type": "City" if x['slug'] not in ('psychic-in-long-island', 'psychic-in-new-jersey') else "Place", "name": x['city'] if x['region'] == x['city'] else f'{x["city"]}, {x["region"]}'})
+              crumb='Locations', area={"@type": "State" if x['group'] == 'USA states' or x['slug'] == 'psychic-in-new-jersey' else "Place" if x['slug'] == 'psychic-in-long-island' else "City", "name": x['city'] if x['region'] == x['city'] else f'{x["city"]}, {x["region"]}'})
     open(f'{root}/{x["slug"]}.html', 'w').write(page(lp, loc_content(x, i)))
     print('wrote', x['slug'])
 
