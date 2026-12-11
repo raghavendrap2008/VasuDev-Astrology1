@@ -12,7 +12,7 @@ fonts_css = '\n'.join(l for l in src.split('\n') if l.startswith(('<link rel="pr
 early = '\n'.join(l for l in src.split('\n') if l.startswith("<script>document.documentElement.classList.add('m"))
 header = between('<header class="nav', '</header>')
 footer = between('<footer class="footer', '</footer>')
-floats = between('<div class="float-contact"', '</div>') + '\n' + between('<nav class="actionbar"', '</nav>')
+floats = between('<div class="float-contact"', '</div>')
 scripts = '\n'.join(l for l in src.split('\n') if l.startswith('<script type="module" src="assets/') and 'hero3d' not in l) + '\n' + between('<script type="module">\n  // pop-in', '</script>')
 assert len(styles) == 2 and 'pop-in' in scripts
 header = re.sub(r'href="#', 'href="/#', header).replace('logo" href="/#top"', 'logo" href="/"'); footer = re.sub(r'href="#', 'href="/#', footer).replace('logo logo--footer" href="/#top"', 'logo logo--footer" href="/"')
