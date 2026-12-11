@@ -23,24 +23,47 @@ ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class
 sys.path.insert(0, f'{root}/tools')
 from services_content import S as PAGES
 from vk_content import V
+from faq_content import FAQ, GUIDE_FOR, ARTICLES
+def fit(t, n=160):
+    # Google shows about 160 characters; cut at a sentence, else at a word
+    if len(t) <= n: return t
+    cut = t[:n]; k = max(cut.rfind('. '), cut.rfind('? '))
+    return cut[:k + 1] if k > 80 else cut[:cut.rfind(' ')].rstrip(',;:') + '…'
 assert set(V) == {q['slug'] for q in PAGES}, set(V) ^ {q['slug'] for q in PAGES}
 
 def page(p, v=None):
     v = v or V[p['slug']]
     p = {'title': f'{v[0]} in USA | Psychic Vasudev, Queens NY', 'desc': v[1] + ' Call or WhatsApp +1 929-322-7124.', **p, 'h1': v[0], 'lead': v[1]}
+    p['desc'] = fit(p['desc'])
     e = html.escape
     msg = p.get('msg') or f'Hello Vasudev, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
     related = p.get('related') or [q for q in PAGES if q['slug'] != p['slug'] and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
     rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
-    ld = [{"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
+    faq = FAQ.get(p['slug'], []); guide = GUIDE_FOR.get(p['slug'])
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":p['h1'],"description":p['desc'],"url":f"https://psychicvasu.com/{p['slug']}.html",
+           "author":{"@type":"Person","name":"Vasudev"},"publisher":{"@type":"Organization","name":"Psychic Vasudev","logo":{"@type":"ImageObject","url":"https://psychicvasu.com/favicon-192.png"}}}
+          if p.get('article') else {"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
            "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":p.get('area', "Worldwide"),
            "provider":{"@type":"ProfessionalService","name":"Psychic Vasudev","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
                        "address":{"@type":"PostalAddress","addressLocality":"Queens","addressRegion":"NY","addressCountry":"US"}}},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"Psychic Vasudev","item":"https://psychicvasu.com/"},
             {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
-    pa = '\n'.join(f'        <p>{e(x)}</p>' for x in v[4]); pb = '\n'.join(f'        <p>{e(x)}</p>' for x in v[6])
+    if faq: ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in faq]})
+    faq_html = '' if not faq else f"""
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Questions people ask about {e(p['service'].lower())}</h2></div>
+      <div class="sp-faqs">
+""" + '\n'.join(f'        <details class="sp-faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + (f"""
+        <p class="sp-guide">Read more: <a href="/{guide['slug']}.html">{e(guide['h1'])}</a></p>""" if guide else '') + """
+      </div>
+    </div>
+  </section>
+"""
+    parts = p.get('parts') or [(v[3], v[4]), (v[5], v[6])]
+    body = '\n'.join((f'      <h2 id="about-h">{e(h)}</h2>' if i == 0 else f'      <h2 class="sp-vk__h2">{e(h)}</h2>') + '\n      <div class="sp-about">\n' + '\n'.join(f'        <p>{e(x)}</p>' for x in ps) + '\n      </div>' for i, (h, ps) in enumerate(parts))
     foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Vasudev about " + p["service"].lower())}</h2>')
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     art = '' if not p.get('art') else f"""      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ' style="aspect-ratio: 1 / 1"' if p.get('art_square') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>"""
@@ -50,13 +73,13 @@ def page(p, v=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if p.get('article') else 'website'}">
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
 <meta property="og:image" content="https://psychicvasu.com/{'assets/img/' + p['art'] if p.get('art') else 'share.jpg'}">
 <meta property="og:url" content="https://psychicvasu.com/{p['slug']}.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">
+<link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">{chr(10) + '<meta name="robots" content="noindex, follow">' if p.get('noindex') else ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -101,6 +124,7 @@ def page(p, v=None):
   .sp-faq summary::-webkit-details-marker {{ display: none; }}
   .sp-faq summary::after {{ content: "+"; position: absolute; right: 0; top: 16px; font-size: 24px; color: #f2b632; }}
   .sp-faq[open] summary::after {{ content: "−"; }}
+  .sp-guide {{ margin: 8px 0 0; font-size: 16px; }} .sp-guide a {{ color: #f2c45a; }}
   .sp-faq p {{ margin: 0 0 20px; font-size: 15.5px; line-height: 1.7; color: var(--p-ink); }}
   .sp-rel {{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }}
   .rel {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgb(217 164 65 / .25); color: #f5efe0; text-decoration: none; font: 600 16px/1.3 var(--font-display); transition: border-color .2s, transform .2s; }}
@@ -143,20 +167,14 @@ def page(p, v=None):
 
   <section class="section sp-vk" id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <p class="sp-kw">{e(v[2])}</p>
-      <h2 id="about-h">{e(v[3])}</h2>
-      <div class="sp-about">
-{pa}
-      </div>
-      <h2 class="sp-vk__h2">{e(v[5])}</h2>
-      <div class="sp-about">
-{pb}
-      </div>
+      {'<p class="sp-kw">' + e(v[2]) + '</p>' if v[2] else ''}
+{body}
       <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Talk to Vasudev on WhatsApp{ARROW}</a><a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a></div>
       <p class="sp-note">Services are for spiritual guidance and personal insight. Results vary and no outcome is guaranteed.</p>
     </div>
   </section>
 
+{faq_html}
   <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">{e(p.get('more_h', 'Other services from Vasudev'))}</h2></div>
@@ -191,9 +209,26 @@ for i, x in enumerate(LOCS):
               msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
               close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
               eyebrow=f'Serving {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}'),
+              noindex=x['group'] != 'New York City area' and x['slug'] != 'psychic-in-new-jersey',
               crumb='Locations', area={"@type": "State" if x['group'] == 'USA states' or x['slug'] == 'psychic-in-new-jersey' else "Place" if x['slug'] == 'psychic-in-long-island' else "City", "name": x['city'] if x['region'] == x['city'] else f'{x["city"]}, {x["region"]}'})
     open(f'{root}/{x["slug"]}.html', 'w').write(page(lp, loc_content(x, i)))
     print('wrote', x['slug'])
+
+# ---------- guidance articles (tools/faq_content.py) ----------
+GUIDES = [dict(slug=a['slug'], service=a['h1']) for a in ARTICLES]
+for a in ARTICLES:
+    ap = dict(slug=a['slug'], service=a['h1'], group='guide', article=True, title=a['title'], desc=a['desc'], msg=a['msg'], parts=a['parts'],
+              eyebrow='Guidance', crumb='<a href="/guidance.html">Guidance</a>', close='Talk to Vasudev today', more_h='Related help',
+              related=[BY[a['service']]] + [g for g in GUIDES if g['slug'] != a['slug']])
+    open(f'{root}/{a["slug"]}.html', 'w').write(page(ap, (a['h1'], a['lead'], '')))
+    print('wrote', a['slug'])
+gp = dict(slug='guidance', service='Guidance', group='guide', title='Guidance for Love, Evil Eye and Black Magic Worries | Psychic Vasudev',
+          desc='Honest, simple guides from Psychic Vasudev: signs of evil eye, a partner who feels distant, black magic worries and how a WhatsApp reading works.',
+          msg='Hello Vasudev, I read your guidance and would like to talk.', eyebrow='Guidance', crumb='Guidance', close='Talk to Vasudev today',
+          more_h='Read a guide', related=GUIDES,
+          parts=[('Help for the questions that keep you up at night', ['When you are worried about love, family or bad luck, it helps to understand what is happening before you act. These short guides answer the questions people ask Vasudev most often, in plain words.', 'If you would rather talk to someone, message Vasudev on WhatsApp at any time.'])])
+open(f'{root}/guidance.html', 'w').write(page(gp, ('Guidance for hard times', 'Simple, honest answers to the worries people bring to Vasudev most often.', '')))
+print('wrote guidance')
 
 # ---------- prayers page (tools/prayers_content.py): Kali Mata first, then Hanuman ----------
 from prayers_content import P as PRAYERS
@@ -227,7 +262,7 @@ def prayers_page():
 {CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{fit(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -504,3 +539,12 @@ def not_found():
 """
 open(f'{root}/404.html', 'w').write(not_found())
 print('wrote 404')
+
+# ---------- sitemap: every page except noindex ones ----------
+import glob, datetime
+today = datetime.date.today().isoformat()
+urls = ['https://psychicvasu.com/'] + [f'https://psychicvasu.com/{f.rsplit("/", 1)[-1]}' for f in sorted(glob.glob(f'{root}/*.html'))
+        if not f.endswith(('/index.html', '/404.html')) and 'name="robots" content="noindex' not in open(f).read()]
+open(f'{root}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+print('sitemap', len(urls))

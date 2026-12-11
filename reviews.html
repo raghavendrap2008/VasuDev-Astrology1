@@ -451,8 +451,18 @@
   @media (max-width: 767px) { #about .stats .stat b { font-size: clamp(18px, 5.6vw, 28px); } #about .stats .stat { min-width: 0; padding: 0 4px; } }
   .about-cta { margin-top: 32px; }
   @media (max-width: 767px) { .about-copy { font-size: 16px; } .about-cta .btn { width: 100%; } }
-  footer.closing > .wrap { grid-template-rows: auto auto !important; }
+  footer.closing { height: auto !important; min-height: 0 !important; } /* long closing headings on service pages need room */
+  footer.closing > .wrap { grid-template-rows: auto auto !important; height: auto !important; }
   .footer__disclaimer { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgb(217 164 65 / .2); font-size: 13px; line-height: 1.6; color: var(--p-inv-muted, #b9ad92); max-width: 110ch; }
+  /* homepage and service-page questions */
+  .sp-faqs { max-width: 860px; display: grid; gap: 12px; }
+  .sp-faq { border-radius: 14px; border: 1px solid rgb(217 164 65 / .25); background: rgb(30 26 18 / .55); padding: 0 22px; }
+  .sp-faq summary { cursor: pointer; list-style: none; padding: 20px 28px 20px 0; position: relative; font: 600 17px/1.4 var(--font-text); color: #f0c46a; }
+  .sp-faq summary::-webkit-details-marker { display: none; }
+  .sp-faq summary::after { content: "+"; position: absolute; right: 0; top: 16px; font-size: 24px; color: #f2b632; }
+  .sp-faq[open] summary::after { content: "−"; }
+  .sp-faq p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.7; color: var(--p-ink); }
+  .sp-guide { margin: 8px 0 0; font-size: 16px; } .sp-guide a { color: #f2c45a; }
 </style>
 <style>
   main > section { height: auto !important; min-height: 0 !important; }
@@ -597,7 +607,7 @@
           <p class="footer__lede">Psychic readings, love problem solutions and spiritual healing for clients across the USA and worldwide, from Queens, New York.</p>
         </div>
         <div class="span-3 start-6 footer__col"><h3>Popular services</h3><ul><li><a href="/love-problem-solution.html">Love problem solution</a></li><li><a href="/get-your-ex-love-back.html">Get your ex love back</a></li><li><a href="/husband-wife-problems.html">Husband and wife problems</a></li><li><a href="/black-magic-removal.html">Black magic and witchcraft removal</a></li><li><a href="/evil-eye-removal.html">Evil eye and negative energy</a></li><li><a href="/bad-luck-removal.html">Bad luck removal</a></li><li><a href="/psychic-reading.html">Psychic reading</a></li><li><a href="/spiritual-healing.html">Spiritual healing</a></li></ul></div>
-        <div class="span-4 start-9 footer__col"><h3>Contact</h3><ul><li><a href="tel:+19293227124">+1 929-322-7124</a></li><li><a href="/#book" data-mail data-mail-show>Email Vasudev</a></li><li>Queens, New York, USA</li><li><a href="/reviews.html">Client reviews</a></li></ul></div>
+        <div class="span-4 start-9 footer__col"><h3>Contact</h3><ul><li><a href="tel:+19293227124">+1 929-322-7124</a></li><li><a href="/#book" data-mail data-mail-show>Email Vasudev</a></li><li>Queens, New York, USA</li><li><a href="/reviews.html">Client reviews</a></li><li><a href="/guidance.html">Guidance articles</a></li></ul></div>
       </div>
       <p class="footer__disclaimer"><strong>Disclaimer:</strong> The services of Psychic Vasudev are for spiritual guidance and personal insight only. Results vary and no outcome is guaranteed. They are not a substitute for medical, legal, financial or psychological advice. Clients are responsible for their own decisions.</p>
       <div class="footer__legal">
