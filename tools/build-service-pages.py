@@ -25,23 +25,23 @@ from services_content import S as PAGES
 from vk_content import V
 assert set(V) == {q['slug'] for q in PAGES}, set(V) ^ {q['slug'] for q in PAGES}
 
-def page(p):
-    v = V[p['slug']]
-    p = {**p, 'h1': v[0], 'lead': v[1], 'title': f'{v[0]} in USA | Psychic Vasudev, Queens NY', 'desc': v[1] + ' Call or WhatsApp +1 929-322-7124.'}
+def page(p, v=None):
+    v = v or V[p['slug']]
+    p = {'title': f'{v[0]} in USA | Psychic Vasudev, Queens NY', 'desc': v[1] + ' Call or WhatsApp +1 929-322-7124.', **p, 'h1': v[0], 'lead': v[1]}
     e = html.escape
-    msg = f'Hello Vasudev, I need help with: {p["service"].lower()}.'
+    msg = p.get('msg') or f'Hello Vasudev, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
-    related = [q for q in PAGES if q['slug'] != p['slug'] and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
+    related = p.get('related') or [q for q in PAGES if q['slug'] != p['slug'] and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
     rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
     ld = [{"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
-           "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":"Worldwide",
+           "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":p.get('area', "Worldwide"),
            "provider":{"@type":"ProfessionalService","name":"Psychic Vasudev","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
                        "address":{"@type":"PostalAddress","addressLocality":"Queens","addressRegion":"NY","addressCountry":"US"}}},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"Psychic Vasudev","item":"https://psychicvasu.com/"},
             {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
     pa = '\n'.join(f'        <p>{e(x)}</p>' for x in v[4]); pb = '\n'.join(f'        <p>{e(x)}</p>' for x in v[6])
-    foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">Talk to Vasudev about {e(p["service"].lower())}</h2>')
+    foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Vasudev about " + p["service"].lower())}</h2>')
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     return f"""{head_top}
 <meta charset="utf-8">
@@ -123,8 +123,8 @@ def page(p):
   <section class="section sp-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div>
-        <p class="sp-crumb"><a href="/">Home</a> / <a href="/#about">Services</a> / {e(p['service'])}</p>
-        <p class="eyebrow">Queens, New York, USA</p>
+        <p class="sp-crumb"><a href="/">Home</a> / {p.get('crumb', '<a href="/#about">Services</a>')} / {e(p['service'])}</p>
+        <p class="eyebrow">{e(p.get('eyebrow', 'Queens, New York, USA'))}</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
         <div class="btn-row">
@@ -154,7 +154,7 @@ def page(p):
 
   <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">Other services from Vasudev</h2></div>
+      <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">{e(p.get('more_h', 'Other services from Vasudev'))}</h2></div>
       <ul class="sp-rel">
 {rel}
       </ul>
@@ -174,6 +174,22 @@ assert len({p["slug"] for p in PAGES}) == len(PAGES)
 for p in PAGES:
     open(f'{root}/{p["slug"]}.html', 'w').write(page(p))
     print('wrote', p['slug'])
+
+# ---------- city pages (tools/locations_content.py) ----------
+from locations_content import L as LOCS, content as loc_content
+BY = {q['slug']: q for q in PAGES}
+POP = ['black-magic-removal', 'love-problem-solution', 'get-your-ex-love-back', 'evil-eye-removal', 'bad-luck-removal', 'psychic-reading', 'husband-wife-problems', 'spiritual-healing']
+for i, x in enumerate(LOCS):
+    rel = [BY[POP[(i + k) % len(POP)]] for k in range(6)]
+    lp = dict(slug=x['slug'], service=f'Psychic in {x["city"]}', group='loc', art='hero-orbit.jpg', art_pos='50% 0',
+              art_alt='Golden planets orbiting a glowing globe', related=rel,
+              title=f'Psychic in {x["city"]}, {x["region"]} | Psychic Vasudev',
+              msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
+              close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
+              eyebrow=f'Serving {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}'),
+              crumb='Locations', area={"@type": "City" if x['slug'] not in ('psychic-in-long-island', 'psychic-in-new-jersey') else "Place", "name": x['city'] if x['region'] == x['city'] else f'{x["city"]}, {x["region"]}'})
+    open(f'{root}/{x["slug"]}.html', 'w').write(page(lp, loc_content(x, i)))
+    print('wrote', x['slug'])
 
 # ---------- reviews page: real reviews only (tools/reviews_content.py) and a form that emails Vasudev ----------
 from reviews_content import REVIEWS
