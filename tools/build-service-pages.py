@@ -183,7 +183,7 @@ for i, x in enumerate(LOCS):
     rel = [BY[POP[(i + k) % len(POP)]] for k in range(6)]
     lp = dict(slug=x['slug'], service=f'Psychic in {x["city"]}', group='loc', art='hero-orbit.jpg', art_pos='50% 0',
               art_alt='Golden planets orbiting a glowing globe', related=rel,
-              title=f'Psychic in {x["city"]}, {x["region"]} | Psychic Vasudev',
+              title=f'Psychic in {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}') + ' | Psychic Vasudev',
               msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
               close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
               eyebrow=f'Serving {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}'),
