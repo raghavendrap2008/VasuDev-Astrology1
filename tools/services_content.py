@@ -341,7 +341,7 @@ S.append(dict(slug='bad-luck-removal', service='Bad luck removal', group='spirit
       ('Is it confidential','Yes, always.')]))
 
 S.append(dict(slug='evil-eye-removal', service='Evil eye and negative energy', group='spirit', art='svc-evil-eye.jpg',
- art_alt='A charcoal drawing of a lone figure surrounded by staring eyes',
+ art_alt='A staring green eye with the words: the influence of an evil eye is a fact', art_square=True,
  title='Evil Eye and Negative Energy Removal | Psychic Vasudev',
  desc='Nazar dosha and negative energy cleared from you, your family and your home by psychic Vasudev: reading, cleansing, protective mantras and simple home remedies. Worldwide.',
  h1='Evil eye and negative energy',

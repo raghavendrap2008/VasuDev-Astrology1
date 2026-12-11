@@ -43,7 +43,7 @@ def page(p, v=None):
     pa = '\n'.join(f'        <p>{e(x)}</p>' for x in v[4]); pb = '\n'.join(f'        <p>{e(x)}</p>' for x in v[6])
     foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Vasudev about " + p["service"].lower())}</h2>')
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
-    art = '' if not p.get('art') else f"""      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>"""
+    art = '' if not p.get('art') else f"""      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ' style="aspect-ratio: 1 / 1"' if p.get('art_square') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>"""
     return f"""{head_top}
 <meta charset="utf-8">
 {CSP}
@@ -193,6 +193,113 @@ for i, x in enumerate(LOCS):
     open(f'{root}/{x["slug"]}.html', 'w').write(page(lp, loc_content(x, i)))
     print('wrote', x['slug'])
 
+# ---------- prayers page (tools/prayers_content.py): Kali Mata first, then Hanuman ----------
+from prayers_content import P as PRAYERS
+def prayers_page():
+    e = html.escape
+    title = 'Spiritual Prayers for Protection | Kali Mata and Hanuman Prayers | Psychic Vasudev'
+    desc = 'Kali Mata, Hanuman, Shiva, Rama and chakra healing prayers performed by Psychic Vasudev for protection from black magic, evil spirits and evil eye, and for peace, love and healing.'
+    hdr = header.replace('href="/prayers.html">Prayers</a>', 'href="/prayers.html" aria-current="page">Prayers</a>')
+    blocks = []
+    for i, q in enumerate(PRAYERS):
+        wa = WA + quote(f'Hello Vasudev, I would like to ask about the {q["name"]}.')
+        best = ''.join(f'<li>{e(b)}</li>' for b in q['best'])
+        paras = ''.join(f'<p>{e(t)}</p>' for t in q['text'])
+        blocks.append(f"""  <section class="section pr-block{' pr-block--flip' if i % 2 else ''}" id="{q['id']}" aria-labelledby="{q['id']}-h">
+    <div class="wrap pr-grid">
+      <figure class="pr-art{' pr-art--wide' if q.get('wide') else ''}"><img src="assets/img/{q['art']}" alt="{e(q['name'])} artwork" style="object-position: {q['pos']}"{' fetchpriority="high"' if i == 0 else ' loading="lazy"'}></figure>
+      <div class="pr-copy">
+        <p class="pr-tag"><span>{i + 1:02d}</span>{e(q['tag'])}</p>
+        <h2 id="{q['id']}-h">{e(q['name'])}</h2>
+        {paras}
+        <p class="pr-best__h">Pray for help with</p>
+        <ul class="pr-best">{best}</ul>
+        <div class="btn-row"><a class="btn btn--primary" href="{e(wa)}">Ask about this prayer{ARROW}</a><a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a></div>
+      </div>
+    </div>
+  </section>""")
+    toc = ''.join(f'<a href="#{q["id"]}">{e(q["name"])}</a>' for q in PRAYERS)
+    blocks = '\n'.join(blocks)
+    return f"""{head_top}
+<meta charset="utf-8">
+{CSP}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://psychicvasu.com/assets/img/pray-kali.jpg">
+<meta property="og:url" content="https://psychicvasu.com/prayers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://psychicvasu.com/prayers.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0908">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+{fonts_css}
+{early}
+{style}
+<style>
+  main > section {{ height: auto !important; min-height: 0 !important; }}
+  .pr-hero {{ padding-top: calc(var(--padt, 96px) + 64px); padding-bottom: 16px; }}
+  .pr-hero h1 {{ font-size: clamp(38px, 5vw, 64px); line-height: 1.05; margin: 18px 0 18px; max-width: 18ch; background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
+  .pr-hero .hero__lead {{ font-size: 18px; line-height: 1.65; color: var(--p-ink); max-width: 62ch; }}
+  .sp-crumb {{ font-size: 13px; color: var(--p-muted); margin-bottom: 14px; }} .sp-crumb a {{ color: #f2b632; }}
+  .pr-toc {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }}
+  .pr-toc a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgb(217 164 65 / .4); color: #f2c45a; font-size: 15px; text-decoration: none; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }}
+  .pr-toc a:hover {{ background: rgb(217 164 65 / .12); border-color: #f2b632; }}
+  .pr-grid {{ display: grid !important; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: center; }}
+  .pr-block--flip .pr-art {{ order: 2; }}
+  .pr-block--flip .pr-grid {{ grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }}
+  .pr-art {{ margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid rgb(217 164 65 / .45); box-shadow: 0 24px 60px rgb(0 0 0 / .55), 0 0 50px rgb(217 164 65 / .12); }}
+  .pr-art--wide {{ aspect-ratio: 3 / 2; }}
+  .pr-art img {{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }}
+  .pr-art:hover img {{ transform: scale(1.03); }}
+  .pr-tag {{ display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 600 13px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #f2b632; }}
+  .pr-tag span {{ display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(217 164 65 / .6); font-size: 13px; letter-spacing: 0; }}
+  .pr-copy h2 {{ margin: 0 0 18px; }}
+  .pr-copy > p:not(.pr-tag):not(.pr-best__h) {{ font-size: 17px; line-height: 1.75; color: var(--p-ink); margin: 0 0 16px; max-width: 62ch; }}
+  .pr-best__h {{ margin: 22px 0 10px; font: 600 14px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; color: #f0c46a; }}
+  .pr-best {{ list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }}
+  .pr-best li {{ position: relative; padding-left: 24px; font-size: 15.5px; line-height: 1.5; color: var(--p-ink); }}
+  .pr-best li::before {{ content: "✦"; position: absolute; left: 0; color: #f2b632; }}
+  .pr-copy .btn-row {{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }}
+  .pr-note {{ font-size: 13px; color: var(--p-muted, #a89e88); max-width: 80ch; }}
+  @media (max-width: 1023px) {{ .pr-grid, .pr-block--flip .pr-grid {{ grid-template-columns: minmax(0, 1fr); gap: 28px; }} .pr-block--flip .pr-art {{ order: 0; }} .pr-art {{ max-width: 520px; width: 100%; }} }}
+  @media (max-width: 639px) {{ .pr-hero {{ padding-top: 96px; }} .pr-best {{ grid-template-columns: 1fr; }} .pr-copy .btn-row .btn {{ width: 100%; }} .pr-copy > p:not(.pr-tag):not(.pr-best__h) {{ font-size: 16px; }} }}
+</style>
+</head>
+<body>
+{hdr}
+
+<main id="top">
+  <section class="section pr-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="sp-crumb"><a href="/">Home</a> / Prayers</p>
+      <p class="eyebrow">Protection and peace</p>
+      <h1 id="hero-h">Spiritual prayers by Psychic Vasudev</h1>
+      <p class="hero__lead">Prayer is at the heart of Vasudev's work. He performs these prayers on your behalf, with your name and details, and shows you simple prayers to continue at home. The Kali Mata and Hanuman prayers are the ones clients ask for most, for protection from black magic, evil spirits and the evil eye.</p>
+      <nav class="pr-toc" aria-label="Prayers on this page">{toc}</nav>
+    </div>
+  </section>
+{blocks}
+  <section class="section" aria-label="Note">
+    <div class="wrap"><p class="pr-note">Prayers are offered for spiritual support and personal peace. Results vary and no outcome is guaranteed. Prayers do not replace medical, legal or financial advice. See also <a href="/puja-prayers.html">spiritual prayers and rituals</a>.</p></div>
+  </section>
+</main>
+
+{footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', '<h2 id="close-h">Ask Vasudev to pray for you</h2>')}
+
+{floats}
+
+{scripts}
+</body>
+</html>
+"""
+open(f'{root}/prayers.html', 'w').write(prayers_page())
+print('wrote prayers')
+
 # ---------- reviews page: real reviews only (tools/reviews_content.py) and a form that emails Vasudev ----------
 from reviews_content import REVIEWS
 def reviews_page():
@@ -210,7 +317,8 @@ def reviews_page():
         <p>Client reviews will be shown here soon. Every review on this page comes from a real client and is published only with their permission.</p>
         <a class="btn btn--primary" href="#write">Be the first to write a review</a>
       </div>'''
-    groups = re.findall(r'<div class="svc-col"><p class="svc-col__h">(.*?)</p>(.*?)</div>', src)
+    svc_menu = src[src.index('<div class="svc-menu">'):src.index('<div class="svc-menu svc-menu--loc">')]
+    groups = re.findall(r'<div class="svc-col"><p class="svc-col__h">(.*?)</p>(.*?)</div>', svc_menu)
     opts = ''.join(f'<optgroup label="{h}">' + ''.join(f'<option>{n}</option>' for n in re.findall(r'>([^<]+)</a>', links)) + '</optgroup>' for h, links in groups)
     stars_in = ''.join(f'<input type="radio" id="r-{n}" name="rating" value="{n} out of 5" required aria-describedby="r-err"><label for="r-{n}" title="{n} out of 5"><span class="sr-only">{n} out of 5 stars</span>★</label>' for n in range(5, 0, -1))
     wa = WA + quote('Hello Vasudev, here is my review of my reading: ')
