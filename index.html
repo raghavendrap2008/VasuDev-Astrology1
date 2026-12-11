@@ -325,7 +325,8 @@
   .logo--footer .logo__mark { width: 52px; height: 52px; }
   .logo--footer .logo__name { font-size: 26px; }
   @media (max-width: 639px) { .nav__logo .logo__mark { width: 36px; height: 36px; } .logo__name { font-size: 18px; } .logo__top { font-size: 9px; } }
-  .hero__vid { object-fit: cover; object-position: 50% 0; }
+  .hero__vid { object-fit: cover; object-position: 50% 0 !important; top: 0 !important; }
+  .hero { overflow: hidden; }
   /* ---------- phone number beside the logo ---------- */
   .nav__call { display: grid; justify-items: start; line-height: 1.15; text-decoration: none; min-height: 44px; align-content: center; }
   .nav__call-num { font: 600 15px/1.15 var(--font-text); color: #f2c45a; letter-spacing: .02em; white-space: nowrap; }
@@ -422,10 +423,10 @@
     v.className = c.className + ' hero__vid'; v.setAttribute('aria-hidden', 'true');
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.poster = 'assets/img/hero-orbit.jpg'; v.src = 'assets/video/hero-orbit.mp4';
+    v.poster = 'assets/img/hero-orbit.jpg?v=2'; v.src = 'assets/video/hero-orbit.mp4?v=2';
     c.replaceWith(v); document.querySelector('.hero').classList.add('is-3d');
     v.play().catch(() => {});
-  } else import('./assets/js/hero3d.js?v=7');
+  } else import('./assets/js/hero3d.js?v=8');
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Psychic Vasudev", "description": "Psychic readings, love and relationship problem solutions, spiritual healing, black magic and negative energy removal, psychic and astrology guidance, by WhatsApp video and phone worldwide or in person in Queens, New York.", "url": "https://psychicvasu.com/", "image": "https://psychicvasu.com/share.jpg", "telephone": "+1-929-322-7124", "address": {"@type": "PostalAddress", "addressLocality": "Queens", "addressRegion": "NY", "addressCountry": "US"}, "areaServed": "Worldwide", "knowsAbout": ["Psychic reading", "Love problem solution", "Spiritual healing", "Palm reading", "Astrology", "Black magic removal", "Evil eye removal", "Bad luck removal"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Astrology consultations", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Love problem solution"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Get your ex love back"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Breakup and relationship problems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marriage timing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Divorce and separation issues"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Family problems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marriage compatibility"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vastu for home and office"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Psychic reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Palm reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Horoscope reading"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Spiritual healing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bad luck removal"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Evil eye and negative energy"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Black magic and witchcraft removal"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drinking and addiction problems"}}]}}</script>
 </head>
