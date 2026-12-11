@@ -1,7 +1,6 @@
-# Vasudev: Vedic astrologer in Queens, Queens
+# Psychic Vasudev website
 
-A static one-page website: 16 Vedic astrology consultations, WhatsApp booking, floating WhatsApp, call and map buttons.
+Static website for psychicvasu.com, published with GitHub Pages from the `main` branch.
 
-- Open `index.html` in a browser, or publish with GitHub Pages (Settings, Pages, Deploy from branch `main`, folder `/`).
-- The booking form opens WhatsApp to +1 929-322-7124 with the visitor's details written in.
-- Photo credits: `credits.html`. Design guide: `DESIGN.md`.
+- Service pages are generated: edit `tools/services_content.py`, `tools/vk_content.py` or `tools/reviews_content.py`, then run `python3 tools/build-service-pages.py .`
+- Contact: through the website only.

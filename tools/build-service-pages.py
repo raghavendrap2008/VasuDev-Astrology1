@@ -18,6 +18,7 @@ assert len(styles) == 2 and 'pop-in' in scripts
 header = re.sub(r'href="#', 'href="/#', header).replace('logo" href="/#top"', 'logo" href="/"'); footer = re.sub(r'href="#', 'href="/#', footer).replace('logo logo--footer" href="/#top"', 'logo logo--footer" href="/"')
 header = header.replace('class="skip-link" href="/#top"', 'class="skip-link" href="#top"')
 WA = 'https://wa.me/19293227124?text='
+CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com; img-src \'self\' data:; connect-src \'self\' https://formsubmit.co; form-action \'self\' https://wa.me https://formsubmit.co; frame-src \'none\'; object-src \'none\'; base-uri \'self\'">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 sys.path.insert(0, f'{root}/tools')
 from services_content import S as PAGES
@@ -44,6 +45,7 @@ def page(p):
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     return f"""{head_top}
 <meta charset="utf-8">
+{CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
@@ -193,11 +195,11 @@ def reviews_page():
     groups = re.findall(r'<div class="svc-col"><p class="svc-col__h">(.*?)</p>(.*?)</div>', src)
     opts = ''.join(f'<optgroup label="{h}">' + ''.join(f'<option>{n}</option>' for n in re.findall(r'>([^<]+)</a>', links)) + '</optgroup>' for h, links in groups)
     stars_in = ''.join(f'<input type="radio" id="r-{n}" name="rating" value="{n} out of 5" required aria-describedby="r-err"><label for="r-{n}" title="{n} out of 5"><span class="sr-only">{n} out of 5 stars</span>★</label>' for n in range(5, 0, -1))
-    mail = 'mailto:vdeva9699@gmail.com?subject=' + quote('My review for Psychic Vasudev')
     wa = WA + quote('Hello Vasudev, here is my review of my reading: ')
     hdr = header.replace('href="/reviews.html">Reviews</a>', 'href="/reviews.html" aria-current="page">Reviews</a>')
     return f"""{head_top}
 <meta charset="utf-8">
+{CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -277,12 +279,12 @@ def reviews_page():
         <p>Your review goes straight to Vasudev. Only your first name, your city and your words may be shown, never your email or phone number.</p>
         <p class="t-small muted">Prefer another way? Send your review by email or WhatsApp instead.</p>
         <div class="rv-other">
-          <a class="btn btn--secondary" href="{e(mail)}">Email your review</a>
+          <a class="btn btn--secondary" href="#write" data-mail data-subject="My review for Psychic Vasudev">Email your review</a>
           <a class="btn btn--wa-solid" href="{e(wa)}">Send on WhatsApp</a>
         </div>
       </div>
-      <form class="form rv-form" id="review-form" action="https://formsubmit.co/vdeva9699@gmail.com" method="post"
-            data-endpoint="https://formsubmit.co/ajax/vdeva9699@gmail.com"
+      <form class="form rv-form" id="review-form" action="#" method="post" data-mailto-form
+            data-endpoint=""
             data-sent="Thank you! Your review has been sent to Vasudev."
             data-failed="Your review could not be sent. Please try again, or use email or WhatsApp."
             data-fix="Please fill in the highlighted fields." novalidate>
@@ -324,3 +326,47 @@ def reviews_page():
 """
 open(f'{root}/reviews.html', 'w').write(reviews_page())
 print('wrote reviews')
+
+# ---------- 404 page (GitHub Pages serves it for any missing address; <base> keeps its links working) ----------
+def not_found():
+    return f"""{head_top}
+<meta charset="utf-8">
+{CSP}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>Page not found | Psychic Vasudev</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0908">
+{fonts_css}
+{early}
+{style}
+<style>
+  main > section {{ height: auto !important; min-height: 0 !important; }}
+  .nf {{ padding-top: calc(var(--padt, 96px) + 80px); padding-bottom: 80px; text-align: center; }}
+  .nf .wrap {{ display: grid !important; justify-items: center; gap: 18px; }}
+  .nf h1 {{ font-size: clamp(36px, 5vw, 60px); margin: 0; background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
+  .nf p {{ font-size: 18px; color: var(--p-ink); max-width: 46ch; margin: 0; }}
+  .nf .btn-row {{ justify-content: center; }}
+</style>
+</head>
+<body>
+{header}
+<main id="top">
+  <section class="section nf" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="eyebrow">Page not found</p>
+      <h1 id="hero-h">This page could not be found</h1>
+      <p>The page may have moved. Choose a service from the menu, or go back to the home page.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="/">Go to the home page</a><a class="btn btn--wa-solid" href="{WA}{quote('Hello Vasudev, I would like to book a reading.')}">Chat on WhatsApp</a></div>
+    </div>
+  </section>
+</main>
+{footer}
+{floats}
+{scripts}
+</body>
+</html>
+"""
+open(f'{root}/404.html', 'w').write(not_found())
+print('wrote 404')

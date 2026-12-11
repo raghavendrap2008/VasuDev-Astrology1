@@ -1,2 +1,4 @@
 vasudev-astrology-site.zip
 .taste-skill/
+__pycache__/
+*.pyc
