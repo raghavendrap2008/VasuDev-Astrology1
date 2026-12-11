@@ -22,7 +22,7 @@ P = [
        best=['Stress and a restless mind', 'Long-standing obstacles', 'Healing of body and mind', 'Blessings for marriage', 'A fresh start after a hard time'],
        text=['Lord Shiva is the great meditator, the one who ends what is harmful so that something better can begin. He is prayed to for calm, healing and the courage to let go of the past.',
              'Vasudev performs Shiva prayers to bring peace to a troubled mind, to clear old blockages and to bless marriages and new beginnings. Mondays are traditionally the day for Shiva prayers.']),
-  dict(id='rama', name='Rama prayer', art='pray-rama.jpg', pos='50% 30%', tag='Family and marriage',
+  dict(id='rama', name='Rama prayer', art='svc-rama-sita.jpg', pos='50% 100%', tag='Family and marriage',
        short='Harmony at home, a loyal marriage and fairness in life.',
        best=['Husband and wife problems', 'Family fights and division', 'Loyalty and trust in marriage', 'Justice and fair outcomes', 'Protection of the home'],
        text=['Lord Rama is honoured as the ideal king, son and husband, a symbol of truth, loyalty and a happy family. His story is about keeping your word and protecting the people you love.',
