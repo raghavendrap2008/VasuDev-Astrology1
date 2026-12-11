@@ -43,6 +43,7 @@ def page(p, v=None):
     pa = '\n'.join(f'        <p>{e(x)}</p>' for x in v[4]); pb = '\n'.join(f'        <p>{e(x)}</p>' for x in v[6])
     foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Vasudev about " + p["service"].lower())}</h2>')
     foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
+    art = '' if not p.get('art') else f"""      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>"""
     return f"""{head_top}
 <meta charset="utf-8">
 {CSP}
@@ -52,7 +53,7 @@ def page(p, v=None):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
-<meta property="og:image" content="https://psychicvasu.com/assets/img/{p['art']}">
+<meta property="og:image" content="https://psychicvasu.com/{'assets/img/' + p['art'] if p.get('art') else 'share.jpg'}">
 <meta property="og:url" content="https://psychicvasu.com/{p['slug']}.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">
@@ -67,6 +68,8 @@ def page(p, v=None):
   main > section {{ height: auto !important; min-height: 0 !important; }}
   .sp-hero {{ padding-top: calc(var(--padt, 96px) + 64px); }}
   .sp-hero .wrap {{ display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }}
+  .sp-hero--text .wrap {{ grid-template-columns: minmax(0, 860px); }}
+  .sp-hero--text {{ padding-bottom: 8px; }} .sp-hero--text + .sp-vk {{ padding-top: 32px; }}
   .sp-hero h1 {{ font-size: clamp(38px, 5vw, 68px); line-height: 1.05; margin: 18px 0 20px; background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
   .sp-hero .hero__lead {{ font-size: 18px; line-height: 1.65; color: var(--p-ink); max-width: 56ch; }}
   .sp-hero .btn-row {{ margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }}
@@ -120,7 +123,7 @@ def page(p, v=None):
 {header}
 
 <main id="top">
-  <section class="section sp-hero" data-enter aria-labelledby="hero-h">
+  <section class="section sp-hero{'' if art else ' sp-hero--text'}" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div>
         <p class="sp-crumb"><a href="/">Home</a> / {p.get('crumb', '<a href="/#about">Services</a>')} / {e(p['service'])}</p>
@@ -132,7 +135,7 @@ def page(p, v=None):
           <a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a>
         </div>
       </div>
-      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>
+{art}
     </div>
   </section>
 
@@ -181,8 +184,7 @@ BY = {q['slug']: q for q in PAGES}
 POP = ['black-magic-removal', 'love-problem-solution', 'get-your-ex-love-back', 'evil-eye-removal', 'bad-luck-removal', 'psychic-reading', 'husband-wife-problems', 'spiritual-healing']
 for i, x in enumerate(LOCS):
     rel = [BY[POP[(i + k) % len(POP)]] for k in range(6)]
-    lp = dict(slug=x['slug'], service=f'Psychic in {x["city"]}', group='loc', art='hero-orbit.jpg', art_pos='50% 0',
-              art_alt='Golden planets orbiting a glowing globe', related=rel,
+    lp = dict(slug=x['slug'], service=f'Psychic in {x["city"]}', group='loc', related=rel,
               title=f'Psychic in {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}') + ' | Psychic Vasudev',
               msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
               close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
