@@ -172,3 +172,155 @@ assert len({p["slug"] for p in PAGES}) == len(PAGES)
 for p in PAGES:
     open(f'{root}/{p["slug"]}.html', 'w').write(page(p))
     print('wrote', p['slug'])
+
+# ---------- reviews page: real reviews only (tools/reviews_content.py) and a form that emails Vasudev ----------
+from reviews_content import REVIEWS
+def reviews_page():
+    e = html.escape
+    title = 'Client Reviews | Psychic Vasudev, Queens New York'
+    desc = 'Read reviews from clients of Psychic Vasudev and share your own experience of a reading or spiritual healing.'
+    star = lambda n: '<span class="rv-stars" aria-label="%d out of 5 stars">%s</span>' % (n, '★' * n + '<span class="rv-off">' + '★' * (5 - n) + '</span>')
+    if REVIEWS:
+        cards = '\n'.join(f'''        <li class="rv-card">{star(r['stars'])}<blockquote>{e(r['text'])}</blockquote>
+          <p class="rv-who"><b>{e(r['name'])}</b>{', ' + e(r['place']) if r.get('place') else ''}<span>{e(r.get('service', ''))}{' · ' + e(r['date']) if r.get('date') else ''}</span></p></li>''' for r in REVIEWS)
+        listing = f'      <ul class="rv-list">\n{cards}\n      </ul>'
+    else:
+        listing = '''      <div class="rv-empty">
+        <p class="rv-empty__mark" aria-hidden="true">★★★★★</p>
+        <p>Client reviews will be shown here soon. Every review on this page comes from a real client and is published only with their permission.</p>
+        <a class="btn btn--primary" href="#write">Be the first to write a review</a>
+      </div>'''
+    groups = re.findall(r'<div class="svc-col"><p class="svc-col__h">(.*?)</p>(.*?)</div>', src)
+    opts = ''.join(f'<optgroup label="{h}">' + ''.join(f'<option>{n}</option>' for n in re.findall(r'>([^<]+)</a>', links)) + '</optgroup>' for h, links in groups)
+    stars_in = ''.join(f'<input type="radio" id="r-{n}" name="rating" value="{n} out of 5" required aria-describedby="r-err"><label for="r-{n}" title="{n} out of 5"><span class="sr-only">{n} out of 5 stars</span>★</label>' for n in range(5, 0, -1))
+    mail = 'mailto:vdeva9699@gmail.com?subject=' + quote('My review for Psychic Vasudev')
+    wa = WA + quote('Hello Vasudev, here is my review of my reading: ')
+    hdr = header.replace('href="/reviews.html">Reviews</a>', 'href="/reviews.html" aria-current="page">Reviews</a>')
+    return f"""{head_top}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://psychicvasu.com/share.jpg">
+<meta property="og:url" content="https://psychicvasu.com/reviews.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://psychicvasu.com/reviews.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0908">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+{fonts_css}
+{early}
+{style}
+<style>
+  main > section {{ height: auto !important; min-height: 0 !important; }}
+  .rv-hero {{ padding-top: calc(var(--padt, 96px) + 64px); padding-bottom: 24px; }}
+  .rv-hero h1 {{ font-size: clamp(38px, 5vw, 64px); line-height: 1.05; margin: 18px 0 18px; background: linear-gradient(180deg, #fff3cf 10%, #f2b632 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
+  .rv-hero .hero__lead {{ font-size: 18px; line-height: 1.65; color: var(--p-ink); max-width: 60ch; }}
+  .sp-crumb {{ font-size: 13px; color: var(--p-muted); margin-bottom: 14px; }} .sp-crumb a {{ color: #f2b632; }}
+  .rv-empty {{ display: grid; justify-items: center; gap: 16px; text-align: center; max-width: 640px; margin: 0 auto; padding: 44px 28px; border: 1px solid rgb(217 164 65 / .35); border-radius: 20px; background: rgb(217 164 65 / .05); }}
+  .rv-empty p {{ font-size: 17px; line-height: 1.7; color: var(--p-ink); margin: 0; }}
+  .rv-empty .rv-empty__mark {{ font-size: 28px; letter-spacing: .2em; color: #f2b632; }}
+  .rv-list {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }}
+  .rv-card {{ display: grid; gap: 14px; align-content: start; padding: 26px; border: 1px solid rgb(217 164 65 / .3); border-radius: 18px; background: #12100c; }}
+  .rv-stars {{ color: #f2b632; font-size: 20px; letter-spacing: .12em; }} .rv-off {{ color: rgb(217 164 65 / .25); }}
+  .rv-card blockquote {{ margin: 0; font-size: 16px; line-height: 1.7; color: var(--p-ink); }}
+  .rv-who {{ margin: 0; display: grid; gap: 2px; font-size: 15px; color: var(--p-ink); }} .rv-who span {{ font-size: 13px; color: var(--p-muted); }}
+  .wrap.rv-write {{ display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }}
+  .rv-form {{ display: grid !important; grid-template-columns: 1fr !important; gap: 18px; }}
+  .rv-form > * {{ grid-column: 1 / -1 !important; }}
+  fieldset.rv-field {{ border: 0; padding: 0; margin: 0; min-width: 0; }}
+  .rv-write .side p {{ font-size: 17px; line-height: 1.7; color: var(--p-ink); margin: 0 0 14px; }}
+  .rv-other {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }}
+  .rv-rate {{ display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; border: 0; padding: 0; margin: 0; }}
+  .rv-rate input {{ position: absolute; opacity: 0; width: 1px; height: 1px; }}
+  .rv-rate label {{ font-size: 40px; line-height: 1; padding: 2px 4px; color: rgb(217 164 65 / .3); cursor: pointer; transition: color var(--dur) var(--ease), transform var(--dur) var(--ease); }}
+  .rv-rate label:hover, .rv-rate label:hover ~ label, .rv-rate input:checked ~ label {{ color: #f2b632; }}
+  .rv-rate label:hover {{ transform: scale(1.1); }}
+  .rv-rate input:focus-visible + label {{ outline: 2px solid #f2b632; outline-offset: 2px; border-radius: 6px; }}
+  .rv-legend {{ font-size: 15px; font-weight: 500; margin-bottom: 6px; }}
+  .rv-consent {{ display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--p-ink); }}
+  .rv-consent input {{ width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #f2b632; }}
+  .rv-hp {{ position: absolute; left: -9999px; }}
+  .sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }}
+  @media (max-width: 1023px) {{ .rv-list {{ grid-template-columns: repeat(2, 1fr); }} .wrap.rv-write {{ grid-template-columns: minmax(0, 1fr) !important; gap: 32px; }} }}
+  @media (max-width: 639px) {{ .rv-hero {{ padding-top: 96px; }} .rv-list {{ grid-template-columns: 1fr; }} .rv-other .btn, .rv-form .btn--primary {{ width: 100%; }} }}
+</style>
+</head>
+<body>
+{hdr}
+
+<main id="top">
+  <section class="section rv-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="sp-crumb"><a href="/">Home</a> / Client reviews</p>
+      <p class="eyebrow">Queens, New York, USA</p>
+      <h1 id="hero-h">Client reviews</h1>
+      <p class="hero__lead">Read what clients say about their readings and spiritual healing with Psychic Vasudev, and share your own experience. Your feedback helps others find the guidance they need.</p>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-label="Reviews from clients">
+    <div class="wrap">
+{listing}
+    </div>
+  </section>
+
+  <section class="section" id="write" aria-labelledby="write-h">
+    <div class="wrap rv-write">
+      <div class="side">
+        <div class="section-head"><p class="eyebrow">Share your experience</p><h2 id="write-h">Write a review</h2></div>
+        <p>Had a reading, healing or consultation with Vasudev? Tell other people how it went. It takes about two minutes.</p>
+        <p>Your review goes straight to Vasudev. Only your first name, your city and your words may be shown, never your email or phone number.</p>
+        <p class="t-small muted">Prefer another way? Send your review by email or WhatsApp instead.</p>
+        <div class="rv-other">
+          <a class="btn btn--secondary" href="{e(mail)}">Email your review</a>
+          <a class="btn btn--wa-solid" href="{e(wa)}">Send on WhatsApp</a>
+        </div>
+      </div>
+      <form class="form rv-form" id="review-form" action="https://formsubmit.co/vdeva9699@gmail.com" method="post"
+            data-endpoint="https://formsubmit.co/ajax/vdeva9699@gmail.com"
+            data-sent="Thank you! Your review has been sent to Vasudev."
+            data-failed="Your review could not be sent. Please try again, or use email or WhatsApp."
+            data-fix="Please fill in the highlighted fields." novalidate>
+        <input type="hidden" name="_subject" value="New review from psychicvasu.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="rv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="field rv-field"><legend class="rv-legend">Your rating</legend>
+          <div class="rv-rate">{stars_in}</div>
+          <p class="field__error" id="r-err" hidden>Choose from 1 to 5 stars.</p></fieldset>
+        <div class="field"><label for="rv-name">First name</label>
+          <input id="rv-name" name="name" type="text" autocomplete="given-name" required aria-describedby="rv-name-err">
+          <p class="field__error" id="rv-name-err" hidden>Write your first name.</p></div>
+        <div class="field"><label for="rv-place">City and country (optional)</label>
+          <input id="rv-place" name="city" type="text" autocomplete="address-level2" placeholder="e.g. Toronto, Canada"></div>
+        <div class="field"><label for="rv-service">Service you had</label>
+          <select id="rv-service" name="service"><option value="">Choose a service</option>{opts}</select></div>
+        <div class="field"><label for="rv-text">Your review</label>
+          <textarea id="rv-text" name="review" rows="5" minlength="20" required aria-describedby="rv-text-err"></textarea>
+          <p class="field__error" id="rv-text-err" hidden>Write a few sentences about your experience (at least 20 letters).</p></div>
+        <div class="field"><label for="rv-email">Email (optional, never shown)</label>
+          <input id="rv-email" name="email" type="email" autocomplete="email" aria-describedby="rv-email-err">
+          <p class="field__error" id="rv-email-err" hidden>Write a full email address, or leave it empty.</p></div>
+        <div class="field"><label class="rv-consent"><input id="rv-ok" name="consent" type="checkbox" value="Yes, may be published" required aria-describedby="rv-ok-err">I agree that my first name, city and review may be shown on this website.</label>
+          <p class="field__error" id="rv-ok-err" hidden>Tick the box so Vasudev may show your review.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send my review</button></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+{footer}
+
+{floats}
+
+{scripts}
+</body>
+</html>
+"""
+open(f'{root}/reviews.html', 'w').write(reviews_page())
+print('wrote reviews')
