@@ -189,3 +189,32 @@ for (const s of CFG.search || []) {
     });
   }
 }
+
+/* WhatsApp straight to the chat: no "Continue to chat" page in between.
+   Android opens the app (the usual link if WhatsApp is not installed), iPhone follows the wa.me link,
+   which iOS hands to the app, and a computer opens the chat in WhatsApp Web with the message typed in. */
+const ua = navigator.userAgent;
+const isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const waTarget = href => {
+  let u; try { u = new URL(href, location.href); } catch { return null; }
+  if (!/^(wa\.me|api\.whatsapp\.com|(www\.)?whatsapp\.com)$/.test(u.hostname)) return null;
+  const phone = (u.hostname === 'wa.me' ? u.pathname.slice(1) : u.searchParams.get('phone') || '').replace(/\D/g, '');
+  if (!phone) return null;
+  const text = u.searchParams.get('text') || '';
+  const q = 'phone=' + phone + (text ? '&text=' + encodeURIComponent(text) : '');
+  if (isAndroid) return { href: `intent://send?${q}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(u.href)};end`, here: true };
+  if (isIOS) return { href: u.href, here: true };
+  return { href: 'https://web.whatsapp.com/send?' + q, here: false };
+};
+window.openWhatsApp = href => {
+  const t = waTarget(href) || { href, here: false };
+  if (t.here) location.href = t.href; else window.open(t.href, '_blank', 'noopener');
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const t = waTarget(a.href); if (!t) return;
+  if (isIOS && !a.target) return; // a plain tap on a wa.me link already opens the app on iPhone
+  e.preventDefault();
+  if (t.here) location.href = t.href; else window.open(t.href, '_blank', 'noopener');
+});

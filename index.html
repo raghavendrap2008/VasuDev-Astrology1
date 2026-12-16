@@ -770,7 +770,7 @@
     const a = document.createElement('a'); a.className = 'link'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = 'Open WhatsApp with your details';
     status.append('If WhatsApp did not open: ', a);
-    try { window.open(url, '_blank', 'noopener'); } catch (_) {}
+    try { (window.openWhatsApp || (u => window.open(u, '_blank', 'noopener')))(url); } catch (_) {}
   });
 </script>
 <script type="module">
