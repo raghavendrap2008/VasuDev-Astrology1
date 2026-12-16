@@ -13,4 +13,4 @@ document.querySelectorAll('form[data-mailto-form]').forEach(f => {
 });
 
 // craft motions (magnetic buttons, glides, menus, place search...): loaded after this file has set up the forms
-import('./craft.js?v=1');
+import('./craft.js?v=2');

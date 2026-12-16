@@ -27,7 +27,6 @@
 .cr-glided:has(> .cr-glide--dot) > [aria-current="true"]::after { background: transparent; }
 /* the main nav: one 2px line slides from word to word instead of each word drawing its own */
 @media (min-width: 1024px) {
-  .cr-glided:has(> .cr-glide--line) { position: relative; }
   .cr-glided:has(> .cr-glide--line) .nav__link::before,
   .cr-glided:has(> .cr-glide--line) .nav__link[aria-current="page"]::after { display: none; }
   .cr-glide--line { top: calc(var(--y) + var(--h) - 2px); height: 2px; border-radius: 2px; background: currentColor;

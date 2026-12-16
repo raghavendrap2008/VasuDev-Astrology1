@@ -350,7 +350,19 @@
   .loc-states { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 20px; }
   .loc-states a { min-height: 34px; font-size: 14px; }
   @media (min-width: 1024px) { .nav__item:has(.svc-menu--loc) .nav__menu { max-height: calc(100svh - var(--nav)); overflow-y: auto; } }
-  @media (max-width: 1279px) and (min-width: 1024px) { .loc-states { grid-template-columns: repeat(5, 1fr); } }
+  /* desktop Locations panel: fits one screen, so the page stays visible under it */
+  @media (min-width: 1024px) {
+    .nav__item:has(.svc-menu--loc) .nav__menu { padding: 24px 0 28px; }
+    .nav__item:has(.svc-menu--loc) .wrap { position: relative; }
+    .nav__item:has(.svc-menu--loc) .svc-menu__title { margin-bottom: 16px; line-height: 44px; }
+    .svc-menu--loc { grid-template-columns: 2fr 2fr 1fr; }
+    .svc-menu--loc > .cr-search { position: absolute; top: 0; right: 0; margin: 0; justify-items: end; z-index: 2; }
+    .svc-menu--loc > .svc-col:not(.svc-col--states) { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+    .svc-menu--loc > .svc-col:not(.svc-col--states) > .svc-col__h { grid-column: 1 / -1; }
+    .svc-menu--loc > .svc-col:not(.svc-col--states) > a { min-height: 34px; font-size: 14px; }
+    .loc-states { grid-template-columns: repeat(10, 1fr); column-gap: 16px; }
+  }
+  @media (max-width: 1279px) and (min-width: 1024px) { .loc-states { grid-template-columns: repeat(7, 1fr); } }
   @media (max-width: 1023px) { .svc-menu--loc { grid-template-columns: 1fr; } .svc-col--states { margin-bottom: 0; } .loc-states { grid-template-columns: 1fr 1fr; column-gap: 12px; } .loc-states a { min-height: 44px; font-size: 14px; } }
   /* "Most popular" row at the top of the Services menu */
   .svc-col--pop { grid-column: 1 / -1; margin-bottom: 18px; }

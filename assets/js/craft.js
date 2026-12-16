@@ -24,7 +24,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // the stylesheet sits beside this file, so no page needs another <link>
 const css = document.createElement('link');
-css.rel = 'stylesheet'; css.href = new URL('craft.css?v=1', import.meta.url).href;
+css.rel = 'stylesheet'; css.href = new URL('craft.css?v=2', import.meta.url).href;
 document.head.append(css);
 
 /* 1. Magnetic button: leans up to a few pixels toward the pointer and springs back when it leaves */
@@ -80,7 +80,8 @@ function glide(group, items, { attr, hover, cls }) {
   const pill = document.createElement('span'); pill.className = 'cr-glide ' + (cls || ''); pill.setAttribute('aria-hidden', 'true');
   group.classList.add('cr-glided'); group.append(pill);
   let cur = null, t;
-  const box = el => { const g = group.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - g.left + group.scrollLeft, r.width, r.top - g.top, r.height]; };
+  // measured from the pill's own positioned ancestor, so the group never needs position: relative
+  const box = el => { const g = (pill.offsetParent || group).getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - g.left + group.scrollLeft, r.width, r.top - g.top, r.height]; };
   const place = (el, now) => {
     if (!el) { pill.classList.remove('is-on'); cur = null; return; }
     const [x, w, y, h] = box(el);
