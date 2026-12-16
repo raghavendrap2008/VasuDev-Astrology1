@@ -161,12 +161,12 @@ for (const s of CFG.search || []) {
     const items = $$(s.items, scope); if (items.length < 8) continue;
     const id = 'cr-s' + Math.random().toString(36).slice(2, 7);
     const box = document.createElement('div'); box.className = 'cr-search';
-    box.innerHTML = `<button type="button" class="cr-search__btn" aria-expanded="false" aria-controls="${id}" aria-label="${s.label}">
+    box.innerHTML = `<div class="cr-search__field"><button type="button" class="cr-search__btn" aria-expanded="false" aria-controls="${id}" aria-label="${s.label}">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      <input id="${id}" class="cr-search__in" type="search" placeholder="${s.label}" aria-label="${s.label}" autocomplete="off" tabindex="-1">
+      <input id="${id}" class="cr-search__in" type="search" placeholder="${s.label}" aria-label="${s.label}" autocomplete="off" tabindex="-1"></div>
       <p class="cr-search__none" role="status"></p>`;
     s.after ? mount.after(box) : mount.prepend(box);
-    const btn = box.firstElementChild, input = box.querySelector('input'), none = box.querySelector('p');
+    const btn = box.querySelector('button'), input = box.querySelector('input'), none = box.querySelector('p');
     const units = items.map(a => ({ a, unit: (s.unit && a.closest(s.unit)) || a, text: norm(a.textContent) }));
     const groups = [...new Set(units.map(u => s.group && u.a.closest(s.group)).filter(Boolean))];
     const filter = () => {
@@ -178,7 +178,7 @@ for (const s of CFG.search || []) {
     };
     const open = on => {
       box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); input.tabIndex = on ? 0 : -1;
-      if (on) setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 180);
+      if (on) input.focus({ preventScroll: true }); // at once, inside the tap: iPhone only opens the keyboard then
       else { input.value = ''; filter(); }
     };
     btn.addEventListener('click', e => { e.stopPropagation(); open(!box.classList.contains('is-open')); if (!box.classList.contains('is-open')) btn.focus(); });
