@@ -17,7 +17,7 @@ scripts = '\n'.join(l for l in src.split('\n') if l.startswith('<script type="mo
 assert len(styles) == 2 and 'pop-in' in scripts
 header = re.sub(r'href="#', 'href="/#', header).replace('logo" href="/#top"', 'logo" href="/"'); footer = re.sub(r'href="#', 'href="/#', footer).replace('logo logo--footer" href="/#top"', 'logo logo--footer" href="/"')
 header = header.replace('class="skip-link" href="/#top"', 'class="skip-link" href="#top"')
-WA = 'https://wa.me/19293227124?text='
+WA = 'https://wa.me/13474727853?text='
 CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com; img-src \'self\' data:; connect-src \'self\' https://formsubmit.co; form-action \'self\' https://wa.me https://formsubmit.co; frame-src \'none\'; object-src \'none\'; base-uri \'self\'">\n<meta name="referrer" content="strict-origin-when-cross-origin">'
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 sys.path.insert(0, f'{root}/tools')
@@ -33,23 +33,23 @@ assert set(V) == {q['slug'] for q in PAGES}, set(V) ^ {q['slug'] for q in PAGES}
 
 def page(p, v=None):
     v = v or V[p['slug']]
-    p = {'title': f'{v[0]} in USA | Psychic Vasudev, Queens NY', 'desc': v[1] + ' Call or WhatsApp +1 929-322-7124.', **p, 'h1': v[0], 'lead': v[1]}
+    p = {'title': f'{v[0]} in USA | Psychic Master Sai, Brooklyn NY', 'desc': v[1] + ' Call or WhatsApp +1 347-472-7853.', **p, 'h1': v[0], 'lead': v[1]}
     p['desc'] = fit(p['desc'])
     e = html.escape
-    msg = p.get('msg') or f'Hello Vasudev, I need help with: {p["service"].lower()}.'
+    msg = p.get('msg') or f'Hello Master Sai, I need help with: {p["service"].lower()}.'
     wa = WA + quote(msg)
     related = p.get('related') or [q for q in PAGES if q['slug'] != p['slug'] and q['group'] == p['group']][:4] + [q for q in PAGES if q['group'] != p['group']][:2]
     rel = '\n'.join(f'          <li><a class="rel" href="/{q["slug"]}.html"><span>{e(q["service"])}</span>{ARROW}</a></li>' for q in related)
     faq = FAQ.get(p['slug'], []); guide = GUIDE_FOR.get(p['slug'])
-    ld = [{"@context":"https://schema.org","@type":"Article","headline":p['h1'],"description":p['desc'],"url":f"https://psychicvasu.com/{p['slug']}.html",
-           "author":{"@type":"Person","name":"Vasudev"},"publisher":{"@type":"Organization","name":"Psychic Vasudev","logo":{"@type":"ImageObject","url":"https://psychicvasu.com/favicon-192.png"}}}
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":p['h1'],"description":p['desc'],"url":f"https://psychicmastersai.com/{p['slug']}.html",
+           "author":{"@type":"Person","name":"Master Sai"},"publisher":{"@type":"Organization","name":"Psychic Master Sai","logo":{"@type":"ImageObject","url":"https://psychicmastersai.com/favicon-192.png"}}}
           if p.get('article') else {"@context":"https://schema.org","@type":"Service","name":p['service'],"serviceType":p['service'],"description":p['desc'],
-           "url":f"https://psychicvasu.com/{p['slug']}.html","areaServed":p.get('area', "Worldwide"),
-           "provider":{"@type":"ProfessionalService","name":"Psychic Vasudev","url":"https://psychicvasu.com/","telephone":"+1-929-322-7124",
-                       "address":{"@type":"PostalAddress","addressLocality":"Queens","addressRegion":"NY","addressCountry":"US"}}},
+           "url":f"https://psychicmastersai.com/{p['slug']}.html","areaServed":p.get('area', "Worldwide"),
+           "provider":{"@type":"ProfessionalService","name":"Psychic Master Sai","url":"https://psychicmastersai.com/","telephone":"+1-347-472-7853",
+                       "address":{"@type":"PostalAddress","addressLocality":"Brooklyn","addressRegion":"NY","addressCountry":"US"}}},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-            {"@type":"ListItem","position":1,"name":"Psychic Vasudev","item":"https://psychicvasu.com/"},
-            {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicvasu.com/{p['slug']}.html"}]}]
+            {"@type":"ListItem","position":1,"name":"Psychic Master Sai","item":"https://psychicmastersai.com/"},
+            {"@type":"ListItem","position":2,"name":p['service'],"item":f"https://psychicmastersai.com/{p['slug']}.html"}]}]
     if faq: ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in faq]})
     faq_html = '' if not faq else f"""
   <section class="section" id="faq" aria-labelledby="faq-h">
@@ -64,8 +64,8 @@ def page(p, v=None):
 """
     parts = p.get('parts') or [(v[3], v[4]), (v[5], v[6])]
     body = '\n'.join((f'      <h2 id="about-h">{e(h)}</h2>' if i == 0 else f'      <h2 class="sp-vk__h2">{e(h)}</h2>') + '\n      <div class="sp-about">\n' + '\n'.join(f'        <p>{e(x)}</p>' for x in ps) + '\n      </div>' for i, (h, ps) in enumerate(parts))
-    foot = footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Vasudev about " + p["service"].lower())}</h2>')
-    foot = foot.replace('https://wa.me/19293227124?text=Hello%20Vasudev%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
+    foot = footer.replace('<h2 id="close-h">Book a reading with Master Sai</h2>', f'<h2 id="close-h">{e(p.get("close") or "Talk to Master Sai about " + p["service"].lower())}</h2>')
+    foot = foot.replace('https://wa.me/13474727853?text=Hello%20Master%20Sai%2C%20I%20would%20like%20to%20book%20a%20reading.', e(wa), 1)
     art = '' if not p.get('art') else f"""      <figure class="sp-art"{' style="aspect-ratio: 3 / 2"' if p.get('art_wide') else ' style="aspect-ratio: 1 / 1"' if p.get('art_square') else ''}><img src="assets/img/{p['art']}" alt="{e(p['art_alt'])}" fetchpriority="high"{f' style="object-position: {p["art_pos"]}"' if p.get('art_pos') else ''}></figure>"""
     return f"""{head_top}
 <meta charset="utf-8">
@@ -76,10 +76,10 @@ def page(p, v=None):
 <meta property="og:type" content="{'article' if p.get('article') else 'website'}">
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['desc'])}">
-<meta property="og:image" content="https://psychicvasu.com/{'assets/img/' + p['art'] if p.get('art') else 'share.jpg'}">
-<meta property="og:url" content="https://psychicvasu.com/{p['slug']}.html">
+<meta property="og:image" content="https://psychicmastersai.com/{'assets/img/' + p['art'] if p.get('art') else 'share.jpg'}">
+<meta property="og:url" content="https://psychicmastersai.com/{p['slug']}.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://psychicvasu.com/{p['slug']}.html">{chr(10) + '<meta name="robots" content="noindex, follow">' if p.get('noindex') else ''}
+<link rel="canonical" href="https://psychicmastersai.com/{p['slug']}.html">{chr(10) + '<meta name="robots" content="noindex, follow">' if p.get('noindex') else ''}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -153,12 +153,12 @@ def page(p, v=None):
     <div class="wrap">
       <div>
         <p class="sp-crumb"><a href="/">Home</a> / {p.get('crumb', '<a href="/#about">Services</a>')} / {e(p['service'])}</p>
-        <p class="eyebrow">{e(p.get('eyebrow', 'Queens, New York, USA'))}</p>
+        <p class="eyebrow">{e(p.get('eyebrow', 'Brooklyn, New York, USA'))}</p>
         <h1 id="hero-h">{e(p['h1'])}</h1>
         <p class="hero__lead">{e(p['lead'])}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="{e(wa)}">Book on WhatsApp{ARROW}</a>
-          <a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a>
+          <a class="btn btn--secondary" href="tel:+13474727853">Call +1 347-472-7853</a>
         </div>
       </div>
 {art}
@@ -169,7 +169,7 @@ def page(p, v=None):
     <div class="wrap">
       {'<p class="sp-kw">' + e(v[2]) + '</p>' if v[2] else ''}
 {body}
-      <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Talk to Vasudev on WhatsApp{ARROW}</a><a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a></div>
+      <div class="btn-row sp-cta"><a class="btn btn--primary" href="{e(wa)}">Talk to Master Sai on WhatsApp{ARROW}</a><a class="btn btn--secondary" href="tel:+13474727853">Call +1 347-472-7853</a></div>
       <p class="sp-note">Services are for spiritual guidance and personal insight. Results vary and no outcome is guaranteed.</p>
     </div>
   </section>
@@ -177,7 +177,7 @@ def page(p, v=None):
 {faq_html}
   <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">{e(p.get('more_h', 'Other services from Vasudev'))}</h2></div>
+      <div class="section-head"><p class="eyebrow">More help</p><h2 id="more-h">{e(p.get('more_h', 'Other services from Master Sai'))}</h2></div>
       <ul class="sp-rel">
 {rel}
       </ul>
@@ -205,8 +205,8 @@ POP = ['black-magic-removal', 'love-problem-solution', 'get-your-ex-love-back', 
 for i, x in enumerate(LOCS):
     rel = [BY[POP[(i + k) % len(POP)]] for k in range(6)]
     lp = dict(slug=x['slug'], service=f'Psychic in {x["city"]}', group='loc', related=rel,
-              title=f'Psychic in {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}') + ' | Psychic Vasudev',
-              msg=f'Hello Vasudev, I am in {x["city"]} and would like a reading.',
+              title=f'Psychic in {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}') + ' | Psychic Master Sai',
+              msg=f'Hello Master Sai, I am in {x["city"]} and would like a reading.',
               close=f'Book a reading from {x["city"]}', more_h=f'Popular services in {x["city"]}',
               eyebrow=f'Serving {x["city"]}' + ('' if x['region'] == x['city'] else f', {x["region"]}'),
               noindex=x['group'] != 'New York City area' and x['slug'] != 'psychic-in-new-jersey',
@@ -218,28 +218,28 @@ for i, x in enumerate(LOCS):
 GUIDES = [dict(slug=a['slug'], service=a['h1']) for a in ARTICLES]
 for a in ARTICLES:
     ap = dict(slug=a['slug'], service=a['h1'], group='guide', article=True, title=a['title'], desc=a['desc'], msg=a['msg'], parts=a['parts'],
-              eyebrow='Guidance', crumb='<a href="/guidance.html">Guidance</a>', close='Talk to Vasudev today', more_h='Related help',
+              eyebrow='Guidance', crumb='<a href="/guidance.html">Guidance</a>', close='Talk to Master Sai today', more_h='Related help',
               related=[BY[a['service']]] + [g for g in GUIDES if g['slug'] != a['slug']])
     open(f'{root}/{a["slug"]}.html', 'w').write(page(ap, (a['h1'], a['lead'], '')))
     print('wrote', a['slug'])
-gp = dict(slug='guidance', service='Guidance', group='guide', title='Guidance for Love, Evil Eye and Black Magic Worries | Psychic Vasudev',
-          desc='Honest, simple guides from Psychic Vasudev: signs of evil eye, a partner who feels distant, black magic worries and how a WhatsApp reading works.',
-          msg='Hello Vasudev, I read your guidance and would like to talk.', eyebrow='Guidance', crumb='Guidance', close='Talk to Vasudev today',
+gp = dict(slug='guidance', service='Guidance', group='guide', title='Guidance for Love, Evil Eye and Black Magic Worries | Psychic Master Sai',
+          desc='Honest, simple guides from Psychic Master Sai: signs of evil eye, a partner who feels distant, black magic worries and how a WhatsApp reading works.',
+          msg='Hello Master Sai, I read your guidance and would like to talk.', eyebrow='Guidance', crumb='Guidance', close='Talk to Master Sai today',
           more_h='Read a guide', related=GUIDES,
-          parts=[('Help for the questions that keep you up at night', ['When you are worried about love, family or bad luck, it helps to understand what is happening before you act. These short guides answer the questions people ask Vasudev most often, in plain words.', 'If you would rather talk to someone, message Vasudev on WhatsApp at any time.'])])
-open(f'{root}/guidance.html', 'w').write(page(gp, ('Guidance for hard times', 'Simple, honest answers to the worries people bring to Vasudev most often.', '')))
+          parts=[('Help for the questions that keep you up at night', ['When you are worried about love, family or bad luck, it helps to understand what is happening before you act. These short guides answer the questions people ask Master Sai most often, in plain words.', 'If you would rather talk to someone, message Master Sai on WhatsApp at any time.'])])
+open(f'{root}/guidance.html', 'w').write(page(gp, ('Guidance for hard times', 'Simple, honest answers to the worries people bring to Master Sai most often.', '')))
 print('wrote guidance')
 
 # ---------- prayers page (tools/prayers_content.py): Kali Mata first, then Hanuman ----------
 from prayers_content import P as PRAYERS
 def prayers_page():
     e = html.escape
-    title = 'Spiritual Prayers for Protection | Kali Mata and Hanuman Prayers | Psychic Vasudev'
-    desc = 'Kali Mata, Hanuman, Shiva, Rama and chakra healing prayers performed by Psychic Vasudev for protection from black magic, evil spirits and evil eye, and for peace, love and healing.'
+    title = 'Spiritual Prayers for Protection | Kali Mata and Hanuman Prayers | Psychic Master Sai'
+    desc = 'Kali Mata, Hanuman, Shiva, Rama and chakra healing prayers performed by Psychic Master Sai for protection from black magic, evil spirits and evil eye, and for peace, love and healing.'
     hdr = header.replace('href="/prayers.html">Prayers</a>', 'href="/prayers.html" aria-current="page">Prayers</a>')
     blocks = []
     for i, q in enumerate(PRAYERS):
-        wa = WA + quote(f'Hello Vasudev, I would like to ask about the {q["name"]}.')
+        wa = WA + quote(f'Hello Master Sai, I would like to ask about the {q["name"]}.')
         best = ''.join(f'<li>{e(b)}</li>' for b in q['best'])
         paras = ''.join(f'<p>{e(t)}</p>' for t in q['text'])
         blocks.append(f"""  <section class="section pr-block{' pr-block--flip' if i % 2 else ''}" id="{q['id']}" aria-labelledby="{q['id']}-h">
@@ -251,7 +251,7 @@ def prayers_page():
         {paras}
         <p class="pr-best__h">Pray for help with</p>
         <ul class="pr-best">{best}</ul>
-        <div class="btn-row"><a class="btn btn--primary" href="{e(wa)}">Ask about this prayer{ARROW}</a><a class="btn btn--secondary" href="tel:+19293227124">Call +1 929-322-7124</a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="{e(wa)}">Ask about this prayer{ARROW}</a><a class="btn btn--secondary" href="tel:+13474727853">Call +1 347-472-7853</a></div>
       </div>
     </div>
   </section>""")
@@ -266,10 +266,10 @@ def prayers_page():
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://psychicvasu.com/assets/img/pray-kali.jpg">
-<meta property="og:url" content="https://psychicvasu.com/prayers.html">
+<meta property="og:image" content="https://psychicmastersai.com/assets/img/pray-kali.jpg">
+<meta property="og:url" content="https://psychicmastersai.com/prayers.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://psychicvasu.com/prayers.html">
+<link rel="canonical" href="https://psychicmastersai.com/prayers.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -317,8 +317,8 @@ def prayers_page():
     <div class="wrap">
       <p class="sp-crumb"><a href="/">Home</a> / Prayers</p>
       <p class="eyebrow">Protection and peace</p>
-      <h1 id="hero-h">Spiritual prayers by Psychic Vasudev</h1>
-      <p class="hero__lead">Prayer is at the heart of Vasudev's work. He performs these prayers on your behalf, with your name and details, and shows you simple prayers to continue at home. The Kali Mata and Hanuman prayers are the ones clients ask for most, for protection from black magic, evil spirits and the evil eye.</p>
+      <h1 id="hero-h">Spiritual prayers by Psychic Master Sai</h1>
+      <p class="hero__lead">Prayer is at the heart of Master Sai's work. He performs these prayers on your behalf, with your name and details, and shows you simple prayers to continue at home. The Kali Mata and Hanuman prayers are the ones clients ask for most, for protection from black magic, evil spirits and the evil eye.</p>
       <nav class="pr-toc" aria-label="Prayers on this page">{toc}</nav>
     </div>
   </section>
@@ -328,7 +328,7 @@ def prayers_page():
   </section>
 </main>
 
-{footer.replace('<h2 id="close-h">Book a reading with Vasudev</h2>', '<h2 id="close-h">Ask Vasudev to pray for you</h2>')}
+{footer.replace('<h2 id="close-h">Book a reading with Master Sai</h2>', '<h2 id="close-h">Ask Master Sai to pray for you</h2>')}
 
 {floats}
 
@@ -339,12 +339,12 @@ def prayers_page():
 open(f'{root}/prayers.html', 'w').write(prayers_page())
 print('wrote prayers')
 
-# ---------- reviews page: real reviews only (tools/reviews_content.py) and a form that emails Vasudev ----------
+# ---------- reviews page: real reviews only (tools/reviews_content.py) and a form that emails Master Sai ----------
 from reviews_content import REVIEWS
 def reviews_page():
     e = html.escape
-    title = 'Client Reviews | Psychic Vasudev, Queens New York'
-    desc = 'Read reviews from clients of Psychic Vasudev and share your own experience of a reading or spiritual healing.'
+    title = 'Client Reviews | Psychic Master Sai, Brooklyn New York'
+    desc = 'Read reviews from clients of Psychic Master Sai and share your own experience of a reading or spiritual healing.'
     star = lambda n: '<span class="rv-stars" aria-label="%d out of 5 stars">%s</span>' % (n, '★' * n + '<span class="rv-off">' + '★' * (5 - n) + '</span>')
     if REVIEWS:
         cards = '\n'.join(f'''        <li class="rv-card">{star(r['stars'])}<blockquote>{e(r['text'])}</blockquote>
@@ -360,7 +360,7 @@ def reviews_page():
     groups = re.findall(r'<div class="svc-col"><p class="svc-col__h">(.*?)</p>(.*?)</div>', svc_menu)
     opts = ''.join(f'<optgroup label="{h}">' + ''.join(f'<option>{n}</option>' for n in re.findall(r'>([^<]+)</a>', links)) + '</optgroup>' for h, links in groups)
     stars_in = ''.join(f'<input type="radio" id="r-{n}" name="rating" value="{n} out of 5" required aria-describedby="r-err"><label for="r-{n}" title="{n} out of 5"><span class="sr-only">{n} out of 5 stars</span>★</label>' for n in range(5, 0, -1))
-    wa = WA + quote('Hello Vasudev, here is my review of my reading: ')
+    wa = WA + quote('Hello Master Sai, here is my review of my reading: ')
     hdr = header.replace('href="/reviews.html">Reviews</a>', 'href="/reviews.html" aria-current="page">Reviews</a>')
     return f"""{head_top}
 <meta charset="utf-8">
@@ -371,10 +371,10 @@ def reviews_page():
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://psychicvasu.com/share.jpg">
-<meta property="og:url" content="https://psychicvasu.com/reviews.html">
+<meta property="og:image" content="https://psychicmastersai.com/share.jpg">
+<meta property="og:url" content="https://psychicmastersai.com/reviews.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://psychicvasu.com/reviews.html">
+<link rel="canonical" href="https://psychicmastersai.com/reviews.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -426,9 +426,9 @@ def reviews_page():
   <section class="section rv-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <p class="sp-crumb"><a href="/">Home</a> / Client reviews</p>
-      <p class="eyebrow">Queens, New York, USA</p>
+      <p class="eyebrow">Brooklyn, New York, USA</p>
       <h1 id="hero-h">Client reviews</h1>
-      <p class="hero__lead">Read what clients say about their readings and spiritual healing with Psychic Vasudev, and share your own experience. Your feedback helps others find the guidance they need.</p>
+      <p class="hero__lead">Read what clients say about their readings and spiritual healing with Psychic Master Sai, and share your own experience. Your feedback helps others find the guidance they need.</p>
     </div>
   </section>
 
@@ -442,20 +442,20 @@ def reviews_page():
     <div class="wrap rv-write">
       <div class="side">
         <div class="section-head"><p class="eyebrow">Share your experience</p><h2 id="write-h">Write a review</h2></div>
-        <p>Had a reading, healing or consultation with Vasudev? Tell other people how it went. It takes about two minutes.</p>
-        <p>Your review goes straight to Vasudev. Only your first name, your city and your words may be shown, never your email or phone number.</p>
+        <p>Had a reading, healing or consultation with Master Sai? Tell other people how it went. It takes about two minutes.</p>
+        <p>Your review goes straight to Master Sai. Only your first name, your city and your words may be shown, never your email or phone number.</p>
         <p class="t-small muted">Prefer another way? Send your review by email or WhatsApp instead.</p>
         <div class="rv-other">
-          <a class="btn btn--secondary" href="#write" data-mail data-subject="My review for Psychic Vasudev">Email your review</a>
+          <a class="btn btn--secondary" href="#write" data-mail data-subject="My review for Psychic Master Sai">Email your review</a>
           <a class="btn btn--wa-solid" href="{e(wa)}">Send on WhatsApp</a>
         </div>
       </div>
       <form class="form rv-form" id="review-form" action="#" method="post" data-mailto-form
             data-endpoint=""
-            data-sent="Thank you! Your review has been sent to Vasudev."
+            data-sent="Thank you! Your review has been sent to Master Sai."
             data-failed="Your review could not be sent. Please try again, or use email or WhatsApp."
             data-fix="Please fill in the highlighted fields." novalidate>
-        <input type="hidden" name="_subject" value="New review from psychicvasu.com">
+        <input type="hidden" name="_subject" value="New review from psychicmastersai.com">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="rv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="field rv-field"><legend class="rv-legend">Your rating</legend>
@@ -475,7 +475,7 @@ def reviews_page():
           <input id="rv-email" name="email" type="email" autocomplete="email" aria-describedby="rv-email-err">
           <p class="field__error" id="rv-email-err" hidden>Write a full email address, or leave it empty.</p></div>
         <div class="field"><label class="rv-consent"><input id="rv-ok" name="consent" type="checkbox" value="Yes, may be published" required aria-describedby="rv-ok-err">I agree that my first name, city and review may be shown on this website.</label>
-          <p class="field__error" id="rv-ok-err" hidden>Tick the box so Vasudev may show your review.</p></div>
+          <p class="field__error" id="rv-ok-err" hidden>Tick the box so Master Sai may show your review.</p></div>
         <div class="btn-row"><button class="btn btn--primary" type="submit">Send my review</button></div>
         <p class="form__status" role="status" data-form-status></p>
       </form>
@@ -501,7 +501,7 @@ def not_found():
 {CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/">
-<title>Page not found | Psychic Vasudev</title>
+<title>Page not found | Psychic Master Sai</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -527,7 +527,7 @@ def not_found():
       <p class="eyebrow">Page not found</p>
       <h1 id="hero-h">This page could not be found</h1>
       <p>The page may have moved. Choose a service from the menu, or go back to the home page.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="/">Go to the home page</a><a class="btn btn--wa-solid" href="{WA}{quote('Hello Vasudev, I would like to book a reading.')}">Chat on WhatsApp</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="/">Go to the home page</a><a class="btn btn--wa-solid" href="{WA}{quote('Hello Master Sai, I would like to book a reading.')}">Chat on WhatsApp</a></div>
     </div>
   </section>
 </main>
@@ -543,7 +543,7 @@ print('wrote 404')
 # ---------- sitemap: every page except noindex ones ----------
 import glob, datetime
 today = datetime.date.today().isoformat()
-urls = ['https://psychicvasu.com/'] + [f'https://psychicvasu.com/{f.rsplit("/", 1)[-1]}' for f in sorted(glob.glob(f'{root}/*.html'))
+urls = ['https://psychicmastersai.com/'] + [f'https://psychicmastersai.com/{f.rsplit("/", 1)[-1]}' for f in sorted(glob.glob(f'{root}/*.html'))
         if not f.endswith(('/index.html', '/404.html')) and 'name="robots" content="noindex' not in open(f).read()]
 open(f'{root}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')

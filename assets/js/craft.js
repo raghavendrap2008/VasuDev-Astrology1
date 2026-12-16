@@ -13,7 +13,7 @@ const CFG = {
   doneText: { booking: 'Opening WhatsApp' },
   menus: '.nav__links > .nav__item',
   search: [{ mount: '.svc-menu--loc', items: 'a', group: '.svc-col', label: 'Find your city or state',
-    none: 'No match. Vasudev reads for any place by phone or WhatsApp.' }],
+    none: 'No match. Master Sai reads for any place by phone or WhatsApp.' }],
 };
 
 const doc = document.documentElement;
