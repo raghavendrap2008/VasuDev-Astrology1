@@ -11,3 +11,6 @@ document.querySelectorAll('form[data-mailto-form]').forEach(f => {
   f.action = 'https://formsubmit.co/' + addr;
   f.dataset.endpoint = 'https://formsubmit.co/ajax/' + addr;
 });
+
+// craft motions (magnetic buttons, glides, menus, place search...): loaded after this file has set up the forms
+import('./craft.js?v=1');
